@@ -11,12 +11,14 @@ export function espeseCount(plants){
   });
   return count
 }
+
 export function quantityTotal(plans){
   return plans.reduce((acc, current)=>{
   return acc+current.quantity
  },0)
 
 }
+
 export function valueStock(plants){
     return  plants.reduce((acc, current)=>{
   return acc+current.quantity*current.price
