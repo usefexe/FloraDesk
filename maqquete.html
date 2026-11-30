@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_standard" name="shell-type"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <style>
+   @layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
+  </script>
+ </head>
+ <body class="bg-[#fbf9f3] font-['Inter'] text-[#1b1c18] antialiased">
+  <header class="fixed top-0 left-0 right-0 w-full z-50 bg-[#fbf9f3]/95 backdrop-blur-md border-b border-[#e4e2dd]">
+   <div class="h-20 max-w-[1200px] mx-auto px-[1.5rem] flex items-center justify-between">
+    <div class="flex items-center gap-[1.5rem]">
+     <div class="flex items-center gap-[0.5rem]">
+      <img alt="FloraDesk Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCiRR5-8b1gbIiZEnXNfQNwESS2IUxtMh12u8FT3DwzRG3Dku626n0E8mpo0BvFjYoyNW3qha5sV2VFBeTDSwulEZe9DCdwHlSaFBcve65hrK0sX3SDWW-4YDxt2ZgEuz5KIgbi2Wh61BWrg6SY-SXoATzENiVA6kreRs3WwoaRh2UO2V8n2EV_1jfMzUYkkEiaFSVFKhCGuaVvpoYuRQEP0fuqlZrZvpgDHuT3TwVu"/>
+      <div class="flex flex-col pl-[0.25rem]">
+       <span class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#193325] leading-none tracking-tight">
+        FloraDesk
+       </span>
+       <span class="font-['Inter'] text-[11px] leading-[14px] font-semibold text-[#596058] tracking-wider uppercase mt-0.5">
+        Pépinière &amp; Horticulture
+       </span>
+      </div>
+     </div>
+     <div class="hidden xl:flex items-center pl-[1rem] border-l border-[#e4e2dd]">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[0.125rem] bg-[#dee5da]/50 border border-[#c2c8c1]/60 font-['Inter'] text-[13px] leading-[18px] font-medium text-[#424843]">
+       <span class="w-1.5 h-1.5 rounded-[0.75rem] bg-[#193325] animate-pulse">
+       </span>
+       Pépinière Oulmès / Marrakech · Ouvert
+      </span>
+     </div>
+    </div>
+    <nav class="flex items-center gap-[1.5rem] h-full" data-active-classes="text-[#193325] font-semibold border-b-2 border-[#193325]">
+     <a aria-current="page" class="inline-flex items-center h-full transition-colors text-[#193325] font-semibold border-b-2 border-[#193325]" data-path="inventaire" href="#">
+      Inventaire
+     </a>
+     <a class="inline-flex items-center h-full text-[#424843] hover:text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal transition-colors" data-path="commandes" href="#">
+      Commandes
+     </a>
+     <a class="inline-flex items-center h-full text-[#424843] hover:text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal transition-colors" data-path="pepiniere-et-climat" href="#">
+      Pépinière &amp; Climat
+     </a>
+     <a class="inline-flex items-center h-full text-[#424843] hover:text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal transition-colors" data-path="parametres" href="#">
+      Paramètres
+     </a>
+    </nav>
+    <div class="flex items-center gap-[1rem]">
+     <div class="hidden sm:flex flex-col items-end text-right">
+      <span class="font-['Inter'] text-[13px] leading-[16px] font-medium text-[#1b1c18]">
+       Karim Benjelloun
+      </span>
+      <span class="font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] text-[#596058]">
+       Chef d'Exploitation
+      </span>
+     </div>
+     <div class="w-8 h-8 rounded-[0.75rem] bg-[#193325] flex items-center justify-center">
+      <span class="material-symbols-outlined text-[#ffffff] text-[18px]">
+       person
+      </span>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main class="w-full pt-20 bg-[#fbf9f3] min-h-[calc(100vh-5rem)]">
+   <div class="max-w-[1200px] mx-auto px-[1.5rem] py-[2rem]">
+    <div class="flex flex-col w-full gap-[1.5rem]">
+     <!-- 1. En-tête de section (Action Header) -->
+     <section class="flex flex-col md:flex-row md:items-end justify-between gap-[1rem] pb-[0.25rem]">
+      <div class="flex flex-col">
+       <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#193325] text-[22px]">
+         eco
+        </span>
+        <h1 class="font-['Source_Serif_4'] text-[24px] leading-[32px] font-semibold text-[#1b1c18] tracking-tight">
+         FloraDesk
+        </h1>
+       </div>
+       <p class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058] mt-1">
+        Gestion du stock végétal · Registre actif
+       </p>
+      </div>
+      <div class="flex items-center gap-[0.5rem]">
+       <button class="inline-flex items-center gap-2 bg-[#193325] hover:bg-[#243A2D] text-[#ffffff] font-['Inter'] text-[13px] leading-[16px] font-medium px-4 py-2.5 rounded-[0.125rem] transition-colors focus:outline-none focus:ring-2 focus:ring-[#193325] focus:ring-offset-2" type="button">
+        <span class="material-symbols-outlined text-[18px]">
+         add
+        </span>
+        <span>
+         Ajouter une plante
+        </span>
+       </button>
+      </div>
+     </section>
+     <!-- 2. Ligne de 3 Cartes KPI -->
+     <section class="grid grid-cols-1 md:grid-cols-3 gap-[1rem]">
+      <!-- KPI 1 -->
+      <article class="bg-[#ffffff] p-5 rounded-[0.25rem] border border-[#c2c8c1]/70 flex flex-col justify-between">
+       <div class="flex flex-col">
+        <span class="font-['Inter'] text-[11px] leading-[14px] font-semibold text-[#596058] uppercase tracking-wider">
+         RÉFÉRENCES
+        </span>
+        <div class="flex items-baseline gap-2 mt-2">
+         <span class="font-['Source_Serif_4'] text-[32px] leading-[40px] font-semibold text-[#1b1c18]">
+          18
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+          espèces en stock
+         </span>
+        </div>
+       </div>
+       <div class="mt-4 pt-3 border-t border-[#c2c8c1]/40 flex items-center gap-1.5 text-[#ba1a1a]">
+        <span class="w-2 h-2 rounded-[0.75rem] bg-[#ba1a1a]">
+        </span>
+        <span class="font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+         3 en stock critique
+        </span>
+       </div>
+      </article>
+      <!-- KPI 2 -->
+      <article class="bg-[#ffffff] p-5 rounded-[0.25rem] border border-[#c2c8c1]/70 flex flex-col justify-between">
+       <div class="flex flex-col">
+        <span class="font-['Inter'] text-[11px] leading-[14px] font-semibold text-[#596058] uppercase tracking-wider">
+         QUANTITÉ TOTALE
+        </span>
+        <div class="flex items-baseline gap-2 mt-2">
+         <span class="font-['Source_Serif_4'] text-[32px] leading-[40px] font-semibold text-[#1b1c18]">
+          412
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+          unités en stock
+         </span>
+        </div>
+       </div>
+       <div class="mt-4 pt-3 border-t border-[#c2c8c1]/40">
+        <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+         Réparties sur 4 zones d'ombrière
+        </span>
+       </div>
+      </article>
+      <!-- KPI 3 -->
+      <article class="bg-[#ffffff] p-5 rounded-[0.25rem] border border-[#c2c8c1]/70 flex flex-col justify-between">
+       <div class="flex flex-col">
+        <span class="font-['Inter'] text-[11px] leading-[14px] font-semibold text-[#596058] uppercase tracking-wider">
+         VALEUR DU STOCK
+        </span>
+        <div class="flex items-baseline gap-2 mt-2">
+         <span class="font-['Source_Serif_4'] text-[32px] leading-[40px] font-semibold text-[#1b1c18]">
+          28 740 DH
+         </span>
+        </div>
+        <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058] mt-0.5">
+         valeur totale de l'inventaire
+        </span>
+       </div>
+       <div class="mt-4 pt-3 border-t border-[#c2c8c1]/40">
+        <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+         Dernière estimation aujourd'hui
+        </span>
+       </div>
+      </article>
+     </section>
+     <!-- 3. Widget Météo de la pépinière -->
+     <section class="bg-[#ffffff] p-5 rounded-[0.25rem] border border-[#c2c8c1]/70 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#c2c8c1]/50 gap-2">
+       <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#596058] text-[20px]">
+         thermostat
+        </span>
+        <h2 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18]">
+         Météo de la pépinière
+        </h2>
+       </div>
+       <span class="font-['Inter'] text-[13px] leading-[18px] font-medium text-[#596058] flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-[0.75rem] bg-[#193325]">
+        </span>
+        Sonde microclimatique #S04 · Station Marrakech-Palmeraie
+       </span>
+      </div>
+      <!-- Barre de filtrage météo -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+       <div class="sm:col-span-4">
+        <label class="sr-only" for="meteo-city">
+         Commune
+        </label>
+        <div class="relative">
+         <select class="w-full bg-[#ffffff] border border-[#c2c8c1]/80 rounded-[0.125rem] px-3 py-2 text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal focus:outline-none focus:ring-2 focus:ring-[#193325] appearance-none cursor-pointer" id="meteo-city">
+          <option selected="" value="Marrakech">
+           Marrakech
+          </option>
+          <option value="Rabat">
+           Rabat
+          </option>
+          <option value="Casablanca">
+           Casablanca
+          </option>
+          <option value="Agadir">
+           Agadir
+          </option>
+          <option value="Safi">
+           Safi
+          </option>
+          <option value="Meknes">
+           Meknès
+          </option>
+          <option value="Nador">
+           Nador
+          </option>
+          <option value="Youssoufia">
+           Youssoufia
+          </option>
+         </select>
+         <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#596058] text-[18px]">
+          expand_more
+         </span>
+        </div>
+       </div>
+       <div class="sm:col-span-5">
+        <div class="relative">
+         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#596058] text-[18px]">
+          location_on
+         </span>
+         <input class="w-full bg-[#ffffff] border border-[#c2c8c1]/80 rounded-[0.125rem] pl-9 pr-3 py-2 text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal placeholder-[#596058] focus:outline-none focus:ring-2 focus:ring-[#193325]" placeholder="Rechercher une commune..." type="text"/>
+        </div>
+       </div>
+       <div class="sm:col-span-3">
+        <button class="w-full inline-flex items-center justify-center gap-2 border border-[#193325] text-[#193325] hover:bg-[#f5f3ed] font-['Inter'] text-[13px] leading-[16px] font-medium py-2 px-3 rounded-[0.125rem] transition-colors focus:outline-none focus:ring-2 focus:ring-[#193325]" type="button">
+         <span class="material-symbols-outlined text-[16px]">
+          sync
+         </span>
+         <span>
+          Voir la météo
+         </span>
+        </button>
+       </div>
+      </div>
+      <!-- Données & indicateurs en direct -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pt-2">
+       <div class="lg:col-span-4 flex flex-col justify-center">
+        <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+         Localisation
+        </span>
+        <span class="font-['Source_Serif_4'] text-[16px] leading-[24px] font-semibold text-[#1b1c18] mt-0.5">
+         Marrakech (Serre Palmeraie &amp; Pépinière)
+        </span>
+        <div class="flex items-baseline gap-2 mt-2">
+         <span class="font-['Source_Serif_4'] text-[32px] leading-[40px] font-semibold text-[#1b1c18]">
+          24 °C
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+          Ciel dégagé
+         </span>
+        </div>
+       </div>
+       <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-3 bg-[#f5f3ed] rounded-[0.125rem] border border-[#c2c8c1]/50 flex flex-col gap-1">
+         <span class="flex items-center gap-1.5 font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] text-[#596058] uppercase">
+          <span class="material-symbols-outlined text-[16px]">
+           air
+          </span>
+          Vent
+         </span>
+         <span class="font-['Inter'] text-[14px] leading-[20px] font-semibold text-[#1b1c18] mt-1">
+          12 km/h
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+          Nord-Ouest · Brise faible
+         </span>
+        </div>
+        <div class="p-3 bg-[#f5f3ed] rounded-[0.125rem] border border-[#c2c8c1]/50 flex flex-col gap-1">
+         <span class="flex items-center gap-1.5 font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] text-[#596058] uppercase">
+          <span class="material-symbols-outlined text-[16px]">
+           water_drop
+          </span>
+          Précipitations
+         </span>
+         <span class="font-['Inter'] text-[14px] leading-[20px] font-semibold text-[#1b1c18] mt-1">
+          0 mm
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+          Humidité relative 38%
+         </span>
+        </div>
+        <div class="p-3 bg-[#f5f3ed] rounded-[0.125rem] border border-[#c2c8c1]/50 flex flex-col gap-1">
+         <span class="flex items-center gap-1.5 font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] text-[#596058] uppercase">
+          <span class="material-symbols-outlined text-[16px]">
+           wb_sunny
+          </span>
+          Rayonnement
+         </span>
+         <span class="font-['Inter'] text-[14px] leading-[20px] font-semibold text-[#1b1c18] mt-1">
+          Indice UV 6
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#596058]">
+          Ombrage préconisé 12h-16h
+         </span>
+        </div>
+       </div>
+      </div>
+      <!-- Conseil agronomique -->
+      <div class="p-3.5 bg-[#dee5da]/30 rounded-[0.125rem] border border-[#c1c9be]/80 flex items-start gap-3">
+       <span class="material-symbols-outlined text-[#193325] text-[20px] mt-0.5">
+        psychiatry
+       </span>
+       <div class="flex flex-col">
+        <span class="font-['Inter'] text-[13px] leading-[16px] text-[#193325] font-semibold">
+         Consigne agronomique active
+        </span>
+        <p class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#193325] leading-relaxed mt-0.5">
+         Conditions normales : arrosage habituel prévu en début de matinée (goutte-à-goutte). Aucun risque de gelée. Surveillance active recommandée des seuils d'alerte Chergui à partir de 30 °C.
+        </p>
+       </div>
+      </div>
+     </section>
+     <!-- 4. Barre d'outils d'inventaire (Toolbar) -->
+     <section class="bg-[#ffffff] p-4 rounded-[0.25rem] border border-[#c2c8c1]/70 flex flex-col lg:flex-row items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto flex-1">
+       <div class="relative w-full sm:w-80">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#596058] text-[18px]">
+         search
+        </span>
+        <input class="w-full bg-[#ffffff] border border-[#c2c8c1]/80 rounded-[0.125rem] pl-9 pr-3 py-2 text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal placeholder-[#596058] focus:outline-none focus:ring-2 focus:ring-[#193325]" id="search-plants" placeholder="Rechercher par nom commun ou scientifique..." type="text"/>
+       </div>
+       <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:flex-none">
+         <select class="w-full sm:w-44 bg-[#ffffff] border border-[#c2c8c1]/80 rounded-[0.125rem] px-3 py-2 text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal focus:outline-none focus:ring-2 focus:ring-[#193325] appearance-none cursor-pointer" id="filter-category">
+          <option value="all">
+           Toutes (18)
+          </option>
+          <option value="interieur">
+           Plante d'intérieur
+          </option>
+          <option value="aromatique">
+           Aromatique
+          </option>
+          <option value="fruitier">
+           Arbre fruitier
+          </option>
+          <option value="succulente">
+           Succulente
+          </option>
+          <option value="ornementale">
+           Ornementale
+          </option>
+         </select>
+         <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#596058] text-[18px]">
+          expand_more
+         </span>
+        </div>
+        <div class="relative flex-1 sm:flex-none">
+         <select class="w-full sm:w-44 bg-[#ffffff] border border-[#c2c8c1]/80 rounded-[0.125rem] px-3 py-2 text-[#1b1c18] font-['Inter'] text-[14px] leading-[20px] font-normal focus:outline-none focus:ring-2 focus:ring-[#193325] appearance-none cursor-pointer" id="sort-plants">
+          <option value="name-asc">
+           Nom A-Z
+          </option>
+          <option value="name-desc">
+           Nom Z-A
+          </option>
+          <option value="price-asc">
+           Prix croissant
+          </option>
+          <option value="price-desc">
+           Prix décroissant
+          </option>
+          <option value="qty-asc">
+           Quantité croissante
+          </option>
+          <option value="qty-desc">
+           Quantité décroissante
+          </option>
+         </select>
+         <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#596058] text-[18px]">
+          expand_more
+         </span>
+        </div>
+       </div>
+      </div>
+      <div class="w-full lg:w-auto flex justify-end">
+       <span class="font-['Inter'] text-[13px] leading-[18px] font-medium text-[#596058] px-2.5 py-1 bg-[#f5f3ed] rounded-[0.125rem] border border-[#c2c8c1]/60">
+        18 plantes répertoriées
+       </span>
+      </div>
+     </section>
+     <!-- 5. Grille des 12 cartes de plantes -->
+     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1rem]" id="plant-grid">
+      <!-- 1. Basilic -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="aromatique">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Close up botanical photograph of fresh vibrant green sweet basil (Ocimum basilicum) plants growing in terracotta nursery pots, diffused natural greenhouse light, crisp focus, terracotta and deep sage green tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAAIBjOcn0jKRpSqqeMBh8KsuGEy6w1Zo2EBM_rFA067UclidG0-W2492uJTyxMCrjm9o1s3QaKL32YllX-kRw79SIDPWp90ncFMumviCVFFQ-rJh0_eHqL1jytdAY2dg5OHa4S_5z4fYcs-KaacYWD49BuTMmJF-qKIOQSnV-OumQf9wpQBtm0OQYuMOJWC5k3beS9TEMZ0Fiw2JqI_Sc_sMVZC1P2O7fodkjyp0"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Basilic
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Ocimum basilicum
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Aromatique
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            wb_sunny
+           </span>
+           Soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 40
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          15 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Basilic" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Basilic" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 2. Menthe verte -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="aromatique">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Lush green spearmint (Mentha spicata) bunch cultivated in a nursery container, clear textured leaves, soft daylight in a Moroccan botanical garden setting, natural earth tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm8kNDyZJPrBhK3E3LcBEM4EUjiHp9j7PYEYcMRhN4_gt8a5ZGZ5AqhJ2q65Reuqs08cab4MwiEcepCGQsE4U_DjjdzkrhOvc7939pCC4rWmPxEnQPCywNfR3ytzNrkm4i65lXwP4P1aE3Lus2MDPyYvW3mM5hjkHs9-YNTAbi7u1oKc4EJHFDv4xM8CkYoLoHHJeSIq650pAuAyf-5U6EXL5FdpbBcwKnoMrhTho"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Menthe verte
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Mentha spicata
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Aromatique
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            wb_sunny
+           </span>
+           Soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 32
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          12 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Menthe verte" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Menthe verte" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 3. Citronnier -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="fruitier">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Young potted lemon tree (Citrus limon) with small ripening yellow lemons and dark green foliage, in a Mediterranean nursery nursery court under sunny skies." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwmo-F0EYwyTbFN2kz-M4hwKTWd-vxo6Wn97Q80yH-VL0zo3HDKUkUbSVdQjlgexEEMebMIvsYw2TahcloRvehdxhsOmfMRxzl1b_X1SogI4BpRJAO974g5B1pOjPH2HZqVA97z3Tk3Hn_1GJljM-re2ABbIRNJSDddPzNSpqFtSKHPvhSWpwO3Q-anSATx2sF8K5mFXp3xB12AD7dA0ErvamVyKOuhFAHTlzxasg"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Citronnier
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Citrus limon
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Arbre fruitier
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            sunny
+           </span>
+           Plein soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 14
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          180 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Citronnier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Citronnier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 4. Olivier (STOCK CRITIQUE) -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="fruitier">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Artisanal olive tree (Olea europaea) sapling in clay pot, silvery green leaves with detailed bark texture, peaceful rural nursery bench Marrakech setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEV_NSHMVYZqXoe-enWAbnffE4rF0ZX3TTP2PR6dsJHIbZVj2w80zjZSDfe8FIMyqtjfJn0UbmmdU09jvcd6utW4bBXiQRF8sVTeGdGb29NzF2e2dgslINJRJ3dLqD1PoPHeABOqTnVbaak_keylhCc9PUOUv-Vf5bhRloOECMawuR0lyGGK3a3qe0gA3PnsbenQtI96j3OsSge_EC_FpZUJIrkMeqRdvdlu6Kc70"/>
+         <div class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#ffdad6] text-[#ba1a1a] border border-[#ba1a1a]/30 font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-[0.75rem] bg-[#ba1a1a]">
+          </span>
+          Stock critique
+         </div>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Olivier
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Olea europaea
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Arbre fruitier
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            sunny
+           </span>
+           Plein soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] text-[#ba1a1a] font-semibold">
+          Qté : 4
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          250 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Olivier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Olivier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 5. Ficus lyrata -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="interieur">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Potted fiddle leaf fig (Ficus lyrata) plant with large, glossy, violin-shaped deep green leaves in an indoor nursery studio setting with subtle warm shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtCMRiFbBHILKIrCW0grgor_dS_30r219ddpST54NuOUvJqozE_SmFs4wF7l1Oa_xRNSAA91j5aROMqV8RbCowFvBdFcbn8tWeSJIcV1Tdr3yNWs65HQtt29_zb653g1bbrvDwCWqc1y3K5cf8Aw1aO4drT-7IElvb46_V5DK_PZu3Yb9jK4ZwkozltgGJs9yFKGiUGmoXiS_2Svm8dXoStqtvhrNbAbXf0gyJEYU"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Ficus lyrata
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Ficus lyrata
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Plante d'intérieur
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            partly_cloudy_day
+           </span>
+           Mi-ombre
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 9
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          220 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Ficus lyrata" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Ficus lyrata" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 6. Monstera deliciosa (STOCK CRITIQUE) -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="interieur">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Monstera deliciosa specimen with perforated split leaves grown in an earthen ceramic planter, botanical greenhouse background with filtered soft green light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCca_ylF1bg428ZgE0MmPxQ5jyxHw26-qcbYRma9-0K7B2ZxZNhwRrnrD3z7WJT-U39h1AyQCOFYJihXu8qmQRN3vaZa8cIDSiaOlYZkyN55Y0xFb3y7XyNZIdicZRTJt8TjcWXzDziC_6bvBJBWr5T2W9YIrWl_0_V8LruvTWwHIgwNGm_qvBstyCOxGoCN4rnvRSgRhO2wOEjofkBHsnEunlyCCNImOnB8EnjzfQ"/>
+         <div class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#ffdad6] text-[#ba1a1a] border border-[#ba1a1a]/30 font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-[0.75rem] bg-[#ba1a1a]">
+          </span>
+          Stock critique
+         </div>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Monstera deliciosa
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Monstera deliciosa
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Plante d'intérieur
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            cloud
+           </span>
+           Ombre / Mi-ombre
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] text-[#ba1a1a] font-semibold">
+          Qté : 3
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          160 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Monstera deliciosa" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Monstera deliciosa" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 7. Aloe vera -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="succulente">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Neat row of Aloe vera succulents in terracotta pots on gravel ground, crisp fleshy serrated leaves, bright clean warm sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByqbm_mKkuWlpRfInFacKgy-0vJ3XkTK7FPOr40XdJ2BbxR3qBRC6CRflfTX9kfGY9jUCOJp0Ixdq1VJnkoNUIfdLUZ0R7IycWZnY-gcNCECnf3tiWigjsfXbHyFYaOaE_AUKiZzHy24ZG6gUF1OokBKv5Ja3FuMbHlsIH2x7am3eqcm63I1D1MffCmw39rkucIiCZ_zCxG61t1GH5WbiB43AH5oMbHJdqzSOLPoQ"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Aloe vera
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Aloe barbadensis miller
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Succulente
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            wb_sunny
+           </span>
+           Soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 28
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          35 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Aloe vera" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Aloe vera" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 8. Echeveria (STOCK CRITIQUE) -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="succulente">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Top down view of a geometric Echeveria rosette succulent with dusty sage-blue petals and pinkish edges in a small beige planter pot, horticultural studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb8YWV-gpe9BI-o6HFEfZi8EFBTj_rA8FexPH2FdR-biz4Jqbmgu_lxbDad79vwTQ7jsV0iU6WeGtLxz00SbccjOyQYxz3EyTD5kje7_-4Yewf-oCxlNWF2vGgZ6bN2lnc4wvVORzYgZE-NmI_kd9S1ansyFM_7nkF9fOcPZnJkx1UycazwEZd99gaXEm_r7nhJDUS4VegUNfocdDEEVC5QVr2CUYg6Q76NiMFSMQ"/>
+         <div class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#ffdad6] text-[#ba1a1a] border border-[#ba1a1a]/30 font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em] shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-[0.75rem] bg-[#ba1a1a]">
+          </span>
+          Stock critique
+         </div>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Echeveria
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Echeveria elegans
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Succulente
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            wb_sunny
+           </span>
+           Soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] text-[#ba1a1a] font-semibold">
+          Qté : 5
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          25 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Echeveria" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Echeveria" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 9. Lavande -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="aromatique">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Aromatic lavender (Lavandula angustifolia) shrub with violet purple floral spikes in nursery cultivation, golden late-afternoon sunlight, botanical simplicity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR7c231mjwaZiSTko2d7mMztW0Dm5SyI6u2cxCASEQocyfmkPkCD7Yx3k80HKOypziKU8Xwdzt5TqaR4KeHFk9Q2tvkMRcNiKpKRZcqVuo0pzzm3bScxoMi-1PJEOu2WIU-jfe9pkqUK_1j2BTBT2Hng3kz0IJr-r3uvkfax6cOO32wugs7Z2x5rUs7PXW9HiGyhQeieiilDUhIDrr6JuU__EXFDN2t0BmAyGaMRw"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Lavande
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Lavandula angustifolia
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Aromatique
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            sunny
+           </span>
+           Plein soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 22
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          30 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Lavande" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Lavande" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 10. Rosier -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="ornementale">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Healthy rose bush (Rosa) in container with tender pink and cream blooms, dark green leaves, bright crisp daylight in an outdoor garden nursery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBguC3GxNss02_p23mmPEsp3EevlsX_qUg7w2dwj9LmypRd4GmPTV253kSHdRiLVUR6fL7YbOFKhbWhn0q5-xjxT7SwIwyKjdDQuy6LlOHvcA8-Z8rzmirNDyOAkRwShgik118Ljhz3IX0ASBH1BVu6PlJtdKv6LLvgb9fs4YKWX020Q_LN1--qc240PjTA_p_Kev8nY2QDu4MfnsB45FdP9Y9P9FzONs_T5Pz20-I"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Rosier
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Rosa
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Ornementale
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            sunny
+           </span>
+           Plein soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 17
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          70 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Rosier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Rosier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 11. Grenadier -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="fruitier">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Pomegranate sapling (Punica granatum) with vivid slender leaves and a delicate coral-red flower bud in an outdoor Moroccan nursery pot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-vpek7J3H1zfL8Twdz11j1C0RSaIrCHCb0JgpCNe-PcY1eDuOBXugc5NV1upyzPF37RCsFTMH6v1YytMJDTkwLuFCvXVI4FH4SfJD25yJGlzzTYeT0bylGCp3kgflEL7G2dIWaLv06zYNBBVeKg1ClXdJBpaJP0DP1Z-aF3M3Z-taMF56aYmaJnZFN9oucXrxF0nMH1vnDiasj6JHzDwkWs0ch0KvKhX8N6XXOsM"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Grenadier
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Punica granatum
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Arbre fruitier
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            wb_sunny
+           </span>
+           Soleil
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 11
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          140 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Grenadier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Grenadier" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+      <!-- 12. Pothos -->
+      <article class="bg-[#ffffff] rounded-[0.25rem] border border-[#c2c8c1]/70 overflow-hidden flex flex-col justify-between" data-category="interieur">
+       <div class="flex flex-col">
+        <div class="relative w-full aspect-[4/3] bg-[#f0eee8]">
+         <img class="w-full h-full object-cover" data-alt="Trailing golden pothos (Epipremnum aureum) with marbled heart-shaped green and gold leaves cascading from a clean minimalist hanging pot in soft diffused light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIX0Oxpqt3G2bQgkcx2rdPQO9IlKyfdXsIOHy1t8NywNFt6Nof-7me0IiCZ21o2NFstB8TYQ5cl4Jfmj8tYw-Xh81hIK0nlzD611cSgDd-VUK_QzhKWxrqWDW2vfFixoJYpAZFHQcIE_aazch1uLbthetXmZfEgcN_eXH7dzXy0TPUPUmoAdlFqvRG0poznBKU31nqANGTo3dgcjVU_C9RFwhAh48O2VaSxOC7Q7M"/>
+        </div>
+        <div class="p-4 flex flex-col gap-2">
+         <div>
+          <h3 class="font-['Source_Serif_4'] text-[20px] leading-[28px] font-semibold text-[#1b1c18] leading-tight">
+           Pothos
+          </h3>
+          <p class="font-['Inter'] text-[13px] leading-[18px] font-normal italic text-[#596058] mt-0.5">
+           Epipremnum aureum
+          </p>
+         </div>
+         <div class="flex flex-wrap items-center gap-1.5 mt-1">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-[0.125rem] bg-[#dee5da]/60 text-[#193325] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           Plante d'intérieur
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[0.125rem] bg-[#f5f3ed] text-[#596058] font-['Inter'] text-[11px] leading-[14px] font-semibold tracking-[0.04em]">
+           <span class="material-symbols-outlined text-[14px]">
+            partly_cloudy_day
+           </span>
+           Mi-ombre
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="p-4 pt-3 border-t border-[#c2c8c1]/50 flex items-center justify-between">
+        <div class="flex flex-col">
+         <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#1b1c18]">
+          Qté : 25
+         </span>
+         <span class="font-['Inter'] text-[13px] leading-[16px] font-semibold text-[#1b1c18]">
+          55 DH
+         </span>
+        </div>
+        <div class="flex items-center gap-1">
+         <button aria-label="Modifier Pothos" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#1b1c18] hover:bg-[#f5f3ed] transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           edit
+          </span>
+         </button>
+         <button aria-label="Supprimer Pothos" class="w-8 h-8 rounded-[0.125rem] flex items-center justify-center text-[#596058] hover:text-[#ba1a1a] hover:bg-[#ffdad6]/40 transition-colors" type="button">
+          <span class="material-symbols-outlined text-[18px]">
+           delete
+          </span>
+         </button>
+        </div>
+       </div>
+      </article>
+     </section>
+    </div>
+    <script>
+     // Micro-interactivité de recherche et de filtrage d'inventaire
+
+  document.addEventListener('DOMContentLoaded', () => {
+
+    const searchInput = document.getElementById('search-plants');
+
+    const categorySelect = document.getElementById('filter-category');
+
+    const plantCards = document.querySelectorAll('#plant-grid > article');
+
+
+
+    function applyFilters() {
+
+      const term = (searchInput?.value || '').toLowerCase().trim();
+
+      const selectedCategory = categorySelect?.value || 'all';
+
+
+
+      plantCards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        const cardCat = card.getAttribute('data-category');
+
+
+
+        const matchesSearch = term === '' || text.includes(term);
+
+        const matchesCat = selectedCategory === 'all' || cardCat === selectedCategory;
+
+
+
+        if (matchesSearch && matchesCat) {
+
+          card.classList.remove('hidden');
+
+        } else {
+
+          card.classList.add('hidden');
+
+        }
+
+      });
+
+    }
+
+
+
+    searchInput?.addEventListener('input', applyFilters);
+
+    categorySelect?.addEventListener('change', applyFilters);
+
+  });
+    </script>
+   </div>
+  </main>
+  <footer class="w-full bg-[#f5f3ed] border-t border-[#e4e2dd] py-[1.5rem]">
+   <div class="max-w-[1200px] mx-auto px-[1.5rem] flex flex-col sm:flex-row items-center justify-between gap-[1rem]">
+    <div class="flex items-center gap-[0.5rem]">
+     <span class="font-['Source_Serif_4'] text-[16px] leading-[24px] font-semibold text-[#193325]">
+      FloraDesk
+     </span>
+     <span class="text-[#727973] font-['Inter'] text-[13px] leading-[18px] font-normal">
+      · Registre d'exploitation agricole &amp; pépinière
+     </span>
+    </div>
+    <div class="flex items-center gap-[1.5rem]">
+     <span class="font-['Inter'] text-[13px] leading-[18px] font-medium text-[#596058]">
+      Région Marrakech-Safi · Zone A4
+     </span>
+     <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#424843]">
+      © 2024 FloraDesk Maroc
+     </span>
+    </div>
+   </div>
+  </footer>
+ </body>
+</html>

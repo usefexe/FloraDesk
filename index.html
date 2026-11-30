@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloraDesk | Inventaire</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-[#fbf9f3] text-[#1b1c18] font-['Inter'] antialiased">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 inset-x-0 z-50
+                   bg-[#fbf9f3]/95 backdrop-blur-md
+                   border-b border-[#e4e2dd]">
+
+        <div class="max-w-[1200px] h-20 mx-auto px-6
+                    flex items-center justify-between gap-6">
+
+            <!-- LOGO -->
+            <a href="./index.html" class="shrink-0">
+
+                <img src="./imgs/logo.png"
+                     alt="FloraDesk"
+                     class="h-20 w-auto object-contain">
+
+            </a>
+
+            <!-- NAVIGATION -->
+            <nav class="hidden lg:flex items-center gap-8 h-full">
+
+                <a href="./index.html"
+                   aria-current="page"
+                   class="inline-flex items-center h-full
+                          text-sm font-semibold text-[#193325]
+                          border-b-2 border-[#193325]
+                          transition-colors">
+
+                    Inventaire
+
+                </a>
+
+                <a href="#"
+                   class="inline-flex items-center h-full
+                          text-sm font-medium text-[#424843]
+                          hover:text-[#193325]
+                          border-b-2 border-transparent
+                          transition-colors">
+
+                    Commandes
+
+                </a>
+
+                <a href="#"
+                   class="inline-flex items-center h-full
+                          text-sm font-medium text-[#424843]
+                          hover:text-[#193325]
+                          border-b-2 border-transparent
+                          transition-colors">
+
+                    Pépinière & Climat
+
+                </a>
+
+                <a href="#"
+                   class="inline-flex items-center h-full
+                          text-sm font-medium text-[#424843]
+                          hover:text-[#193325]
+                          border-b-2 border-transparent
+                          transition-colors">
+
+                    Paramètres
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="min-h-screen pt-20">
+
+        <div class="max-w-[1200px] mx-auto
+                    px-4 md:px-6 py-8
+                    flex flex-col gap-6">
+
+            <!-- 1. ACTION HEADER -->
+            <section class="flex flex-col md:flex-row
+                            md:items-end justify-between
+                            gap-4 pb-1">
+
+                <div class="flex flex-col">
+
+                    <div class="flex items-center gap-2">
+
+                        <span class="material-symbols-outlined
+                                     text-[#193325] text-[22px]">
+
+                            eco
+
+                        </span>
+
+                        <h1 class="font-['Source_Serif_4']
+                                   text-[24px] leading-8
+                                   font-semibold text-[#1b1c18]
+                                   tracking-tight">
+
+                            FloraDesk
+
+                        </h1>
+
+                    </div>
+
+                    <p class="text-[13px] leading-[18px]
+                              text-[#596058] mt-1">
+
+                        Gestion du stock végétal · Registre actif
+
+                    </p>
+
+                </div>
+
+                <!-- ADD BUTTON -->
+                <div class="flex items-center gap-2">
+
+                    <button type="button"
+                            class="inline-flex items-center gap-2
+                                   bg-[#104227] hover:bg-[#0a5d31]
+                                   text-white text-[13px]
+                                   leading-4 font-medium
+                                   px-4 py-2.5 rounded-[8px]
+                                   cursor-pointer transition-colors
+                                   focus:outline-none focus:ring-2
+                                   focus:ring-[#193325]
+                                   focus:ring-offset-2">
+
+                        <span class="material-symbols-outlined text-[18px]">
+                            add
+                        </span>
+
+                        <span>Ajouter une plante</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- 2. KPI CARDS -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                <!-- KPI 1 -->
+                <article class="bg-white p-5 rounded-[4px]
+                                border border-[#c2c8c1]/70
+                                flex flex-col justify-between">
+
+                    <div class="flex flex-col">
+
+                        <span class="text-[11px] leading-[14px]
+                                     font-semibold text-[#596058]
+                                     uppercase tracking-wider">
+
+                            RÉFÉRENCES
+
+                        </span>
+
+                        <div class="flex items-baseline gap-2 mt-2">
+
+                            <span class="font-['Source_Serif_4']
+                                         text-[32px] leading-10
+                                         font-semibold text-[#1b1c18]">
+
+                                18
+
+                            </span>
+
+                            <span class="text-[13px] leading-[18px]
+                                         text-[#596058]">
+
+                                espèces en stock
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4 pt-3
+                                border-t border-[#c2c8c1]/40
+                                flex items-center gap-1.5
+                                text-[#ba1a1a]">
+
+                        <span class="size-2 rounded-[12px]
+                                     bg-[#ba1a1a]">
+
+                        </span>
+
+                        <span class="text-[11px] leading-[14px]
+                                     font-semibold tracking-[0.04em]">
+
+                            3 en stock critique
+
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- KPI 2 -->
+                <article class="bg-white p-5 rounded-[4px]
+                                border border-[#c2c8c1]/70
+                                flex flex-col justify-between">
+
+                    <div class="flex flex-col">
+
+                        <span class="text-[11px] leading-[14px]
+                                     font-semibold text-[#596058]
+                                     uppercase tracking-wider">
+
+                            QUANTITÉ TOTALE
+
+                        </span>
+
+                        <div class="flex items-baseline gap-2 mt-2">
+
+                            <span class="font-['Source_Serif_4']
+                                         text-[32px] leading-10
+                                         font-semibold text-[#1b1c18]">
+
+                                412
+
+                            </span>
+
+                            <span class="text-[13px] leading-[18px]
+                                         text-[#596058]">
+
+                                unités en stock
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4 pt-3
+                                border-t border-[#c2c8c1]/40">
+
+                        <span class="text-[13px] leading-[18px]
+                                     text-[#596058]">
+
+                            Réparties sur 4 zones d'ombrière
+
+                        </span>
+
+                    </div>
+
+                </article>
+
+                <!-- KPI 3 -->
+                <article class="bg-white p-5 rounded-[4px]
+                                border border-[#c2c8c1]/70
+                                flex flex-col justify-between">
+
+                    <div class="flex flex-col">
+
+                        <span class="text-[11px] leading-[14px]
+                                     font-semibold text-[#596058]
+                                     uppercase tracking-wider">
+
+                            VALEUR DU STOCK
+
+                        </span>
+
+                        <div class="flex items-baseline gap-2 mt-2">
+
+                            <span class="font-['Source_Serif_4']
+                                         text-[32px] leading-10
+                                         font-semibold text-[#1b1c18]">
+
+                                28 740 DH
+
+                            </span>
+
+                        </div>
+
+                        <span class="text-[13px] leading-[18px]
+                                     text-[#596058] mt-0.5">
+
+                            valeur totale de l'inventaire
+
+                        </span>
+
+                    </div>
+
+                    <div class="mt-4 pt-3
+                                border-t border-[#c2c8c1]/40">
+
+                        <span class="text-[13px] leading-[18px]
+                                     text-[#596058]">
+
+                            Dernière estimation aujourd'hui
+
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
