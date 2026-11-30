@@ -9,7 +9,7 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,171 +165,867 @@
             </section>
 
             <!-- 2. KPI CARDS -->
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
-                <!-- KPI 1 -->
-                <article class="bg-white p-5 rounded-[4px]
-                                border border-[#c2c8c1]/70
-                                flex flex-col justify-between">
+    <!-- KPI 1 : Références -->
+    <article class="relative overflow-hidden
+                    bg-[#fdfcf8] p-6 rounded-2xl
+                    border border-[#deded3]
+                    shadow-[0_4px_16px_rgba(27,49,30,0.06)]
+                    flex flex-col justify-between
+                    transition-all duration-300 hover:shadow-md">
 
-                    <div class="flex flex-col">
+        <!-- Decoration -->
+        <div class="absolute -right-16 -bottom-20
+                    w-64 h-64 rounded-full
+                    bg-[#e8ecdc]/40 pointer-events-none">
+        </div>
 
-                        <span class="text-[11px] leading-[14px]
-                                     font-semibold text-[#596058]
-                                     uppercase tracking-wider">
+        <div class="relative z-10">
 
-                            RÉFÉRENCES
+            <!-- Header -->
+            <div class="flex items-center gap-3">
 
-                        </span>
+                <div class="size-11 rounded-xl
+                            bg-[#e8eddc] text-[#174a2e]
+                            flex items-center justify-center">
 
-                        <div class="flex items-baseline gap-2 mt-2">
+                    <i class="fa-solid fa-seedling text-xl"></i>
 
-                            <span class="font-['Source_Serif_4']
-                                         text-[32px] leading-10
-                                         font-semibold text-[#1b1c18]">
+                </div>
 
-                                18
+                <h3 class="text-[13px] font-semibold
+                           text-[#173c29] uppercase tracking-wide">
+                    Références
+                </h3>
 
-                            </span>
+            </div>
 
-                            <span class="text-[13px] leading-[18px]
-                                         text-[#596058]">
+            <!-- Value -->
+            <div class="mt-4 flex flex-col">
 
-                                espèces en stock
+                <span class="font-['Source_Serif_4']
+                             text-[44px] leading-none
+                             font-semibold text-[#173c29]">
+                    18
+                </span>
 
-                            </span>
+                <span class="text-sm text-[#596058] mt-2">
+                    espèces en stock
+                </span>
 
-                        </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="relative z-10 mt-6 pt-4
+                    border-t border-[#deded3]">
+
+            <div class="inline-flex items-center gap-2
+                        px-3 py-2 rounded-full
+                        bg-[#fce8e3] text-[#ba1a1a]">
+
+                <span class="size-2 rounded-full bg-[#ba1a1a]"></span>
+
+                <span class="text-xs font-semibold">
+                    3 en stock critique
+                </span>
+
+            </div>
+
+        </div>
+
+    </article>
+
+
+    <!-- KPI 2 : Quantité totale -->
+    <article class="relative overflow-hidden
+                    bg-[#fdfcf8] p-6 rounded-2xl
+                    border border-[#deded3]
+                    shadow-[0_4px_16px_rgba(27,49,30,0.06)]
+                    flex flex-col justify-between
+                    transition-all duration-300 hover:shadow-md">
+
+        <!-- Decoration -->
+        <div class="absolute -right-16 -bottom-20
+                    w-64 h-64 rounded-full
+                    bg-[#e8ecdc]/40 pointer-events-none">
+        </div>
+
+        <div class="relative z-10">
+
+            <!-- Header -->
+            <div class="flex items-center gap-3">
+
+                <div class="size-11 rounded-xl
+                            bg-[#e8eddc] text-[#174a2e]
+                            flex items-center justify-center">
+
+                    <i class="fa-solid fa-layer-group text-xl"></i>
+
+                </div>
+
+                <h3 class="text-[13px] font-semibold
+                           text-[#173c29] uppercase tracking-wide">
+                    Quantité totale
+                </h3>
+
+            </div>
+
+            <!-- Value -->
+            <div class="mt-4 flex flex-col">
+
+                <span class="font-['Source_Serif_4']
+                             text-[44px] leading-none
+                             font-semibold text-[#173c29]">
+                    412
+                </span>
+
+                <span class="text-sm text-[#596058] mt-2">
+                    unités en stock
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="relative z-10 mt-6 pt-4
+                    border-t border-[#deded3]
+                    flex items-center gap-2 min-h-[49px]">
+
+            <i class="fa-solid fa-warehouse
+                      text-lg text-[#174a2e]"></i>
+
+            <span class="text-[13px] text-[#596058]">
+                Réparties sur 4 zones d'ombrière
+            </span>
+
+        </div>
+
+    </article>
+
+
+    <!-- KPI 3 : Valeur du stock -->
+    <article class="relative overflow-hidden
+                    bg-[#fdfcf8] p-6 rounded-2xl
+                    border border-[#deded3]
+                    shadow-[0_4px_16px_rgba(27,49,30,0.06)]
+                    flex flex-col justify-between
+                    transition-all duration-300 hover:shadow-md">
+
+        <!-- Decoration -->
+        <div class="absolute -right-16 -bottom-20
+                    w-64 h-64 rounded-full
+                    bg-[#e8ecdc]/40 pointer-events-none">
+        </div>
+
+        <div class="relative z-10">
+
+            <!-- Header -->
+            <div class="flex items-center gap-3">
+
+                <div class="size-11 rounded-xl
+                            bg-[#e8eddc] text-[#174a2e]
+                            flex items-center justify-center">
+
+                    <i class="fa-solid fa-coins text-xl"></i>
+
+                </div>
+
+                <h3 class="text-[13px] font-semibold
+                           text-[#173c29] uppercase tracking-wide">
+                    Valeur du stock
+                </h3>
+
+            </div>
+
+            <!-- Value -->
+            <div class="mt-4 flex flex-col">
+
+                <span class="font-['Source_Serif_4']
+                             text-[clamp(28px,3vw,44px)]
+                             leading-none font-semibold
+                             text-[#173c29]">
+                    28 740 DH
+                </span>
+
+                <span class="text-sm text-[#596058] mt-2">
+                    valeur totale de l'inventaire
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="relative z-10 mt-6 pt-4
+                    border-t border-[#deded3]
+                    flex items-center gap-2 min-h-[49px]">
+
+            <i class="fa-regular fa-calendar
+                      text-lg text-[#174a2e]"></i>
+
+            <span class="text-[13px] text-[#596058]">
+                Dernière estimation aujourd'hui
+            </span>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<section class="relative overflow-hidden
+                bg-[#fdfcf8] p-5 md:p-6
+                rounded-2xl border border-[#deded3]
+                shadow-[0_4px_20px_rgba(27,49,30,0.06)]
+                flex flex-col gap-6">
+
+    <!-- Header -->
+    <div class="flex flex-col xl:flex-row
+                xl:items-center justify-between
+                pb-5 border-b border-[#deded3] gap-4">
+
+        <div class="flex items-center gap-4">
+
+            <div class="size-14 shrink-0 rounded-xl
+                        bg-[#e8eddc] text-[#174a2e]
+                        flex items-center justify-center">
+
+                <i class="fa-solid fa-temperature-half text-2xl"></i>
+
+            </div>
+
+            <div>
+                <h2 class="font-['Source_Serif_4']
+                           text-2xl font-semibold text-[#173c29]">
+                    Météo de la pépinière
+                </h2>
+
+                <p class="text-sm text-[#596058] mt-1">
+                    Conditions climatiques et recommandations agronomiques
+                </p>
+            </div>
+
+        </div>
+
+        <div class="flex items-center gap-2
+                    bg-[#edf2e6] px-4 py-2.5 rounded-full
+                    text-xs text-[#173c29]">
+
+            <span class="relative flex size-2 shrink-0">
+
+                <span class="absolute inline-flex size-full
+                             rounded-full bg-green-500
+                             opacity-50 animate-ping">
+                </span>
+
+                <span class="relative inline-flex size-2
+                             rounded-full bg-green-700">
+                </span>
+
+            </span>
+
+            Sonde microclimatique #S04 · Station Marrakech-Palmeraie
+
+        </div>
+
+    </div>
+
+
+    <!-- Barre de filtrage météo -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+
+        <!-- Select commune -->
+        <div class="md:col-span-4 relative">
+
+            <label for="meteo-city" class="sr-only">
+                Commune
+            </label>
+
+            <i class="fa-solid fa-location-dot
+                      absolute left-4 top-1/2 -translate-y-1/2
+                      text-[#174a2e] pointer-events-none">
+            </i>
+
+            <select id="meteo-city"
+                    class="w-full h-12 bg-white
+                           border border-[#d4d9d0]
+                           rounded-xl pl-11 pr-10
+                           text-sm text-[#1b1c18]
+                           appearance-none cursor-pointer
+                           shadow-sm outline-none
+                           focus:border-[#174a2e]
+                           focus:ring-2 focus:ring-[#174a2e]/10
+                           transition-all">
+
+                <option selected value="Marrakech">Marrakech</option>
+                <option value="Rabat">Rabat</option>
+                <option value="Casablanca">Casablanca</option>
+                <option value="Agadir">Agadir</option>
+                <option value="Safi">Safi</option>
+                <option value="Meknes">Meknès</option>
+                <option value="Nador">Nador</option>
+                <option value="Youssoufia">Youssoufia</option>
+
+            </select>
+
+            <i class="fa-solid fa-chevron-down
+                      absolute right-4 top-1/2 -translate-y-1/2
+                      text-xs text-[#596058] pointer-events-none">
+            </i>
+
+        </div>
+
+
+        <!-- Recherche commune -->
+        <div class="md:col-span-5 relative">
+
+            <i class="fa-solid fa-magnifying-glass
+                      absolute left-4 top-1/2 -translate-y-1/2
+                      text-[#596058] pointer-events-none">
+            </i>
+
+            <input id="meteo-search"
+                   type="text"
+                   aria-label="Rechercher une commune"
+                   placeholder="Rechercher une commune..."
+                   class="w-full h-12 bg-white
+                          border border-[#d4d9d0]
+                          rounded-xl pl-11 pr-4
+                          text-sm text-[#1b1c18]
+                          placeholder:text-[#8a9189]
+                          shadow-sm outline-none
+                          focus:border-[#174a2e]
+                          focus:ring-2 focus:ring-[#174a2e]/10
+                          transition-all">
+
+        </div>
+
+
+        <!-- Bouton météo -->
+        <div class="md:col-span-3">
+
+            <button id="meteo-btn"
+                    type="button"
+                    class="w-full h-12 rounded-xl
+                           bg-[#174a2e] text-white
+                           flex items-center justify-center gap-3
+                           text-sm font-semibold
+                           shadow-[0_4px_10px_rgba(23,74,46,0.15)]
+                           hover:bg-[#103c24]
+                           active:scale-[0.98]
+                           transition-all duration-200">
+
+                <i class="fa-solid fa-arrows-rotate"></i>
+
+                Voir la météo
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Données météo -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+
+        <!-- Température principale -->
+        <div class="lg:col-span-5 relative overflow-hidden
+                    min-h-[220px] rounded-2xl p-5
+                    bg-gradient-to-br from-[#fdfcf8] to-[#f9edce]
+                    border border-[#eadfc8]
+                    shadow-sm flex flex-col justify-between">
+
+
+            <!-- Illustration -->
+            <div class="absolute bottom-0 right-0
+                        w-[60%] h-full pointer-events-none
+                        bg-[url('../imgs/greenhouse.png')]
+                        bg-no-repeat bg-right-bottom bg-contain">
+            </div>
+
+            <!-- Soleil décoratif -->
+            <div class="absolute top-5 right-5
+                        size-10 rounded-full bg-[#ffda6b]
+                        shadow-[0_0_25px_rgba(255,203,75,0.4)]">
+            </div>
+
+
+            <!-- Localisation -->
+            <div class="relative z-10">
+
+                <div class="flex items-center gap-2
+                            text-sm text-[#596058]">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Localisation
+
+                </div>
+
+                <h3 id="meteo-location"
+                    class="font-['Source_Serif_4']
+                           text-lg font-semibold
+                           text-[#173c29] mt-1 pr-10">
+
+                    Marrakech (Serre Palmeraie &amp; Pépinière)
+
+                </h3>
+
+            </div>
+
+
+            <!-- Température -->
+            <div class="relative z-10 mt-5">
+
+                <span id="meteo-temperature"
+                      class="font-['Source_Serif_4']
+                             text-[56px] md:text-[64px]
+                             leading-none font-semibold
+                             text-[#173c29]">
+
+                    24 °C
+
+                </span>
+
+                <div class="flex items-center gap-3 mt-4">
+
+                    <i class="fa-regular fa-sun
+                              text-3xl text-[#e9a317]">
+                    </i>
+
+                    <span id="meteo-condition"
+                          class="text-sm font-medium text-[#596058]">
+
+                        Ciel dégagé
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Indicateurs météo -->
+        <div class="lg:col-span-7 grid grid-cols-1
+                    sm:grid-cols-3 gap-4">
+
+
+            <!-- Vent -->
+            <article class="relative overflow-hidden
+                            rounded-2xl p-4 min-h-[200px]
+                            bg-gradient-to-br
+                            from-[#f7faf2] to-[#eaf1dc]
+                            border border-[#d8e4c9]
+                            shadow-sm
+                            flex flex-col">
+
+                <!-- Decoration -->
+                <div class="absolute -bottom-16 -right-10
+                            w-56 h-28 rounded-[50%]
+                            bg-[#d6e5bc]/70
+                            -rotate-12 pointer-events-none">
+                </div>
+
+                <div class="relative z-10">
+
+                    <div class="flex items-center gap-3">
+
+                        <i class="fa-solid fa-wind
+                                  text-2xl text-[#43812d]">
+                        </i>
+
+                        <h3 class="text-xs font-semibold
+                                   uppercase tracking-wide
+                                   text-[#34522a]">
+
+                            Vent
+
+                        </h3>
 
                     </div>
 
-                    <div class="mt-4 pt-3
-                                border-t border-[#c2c8c1]/40
-                                flex items-center gap-1.5
-                                text-[#ba1a1a]">
+                    <p id="meteo-wind"
+                       class="font-['Source_Serif_4']
+                              text-[28px] font-semibold
+                              text-[#173c29] mt-5">
 
-                        <span class="size-2 rounded-[12px]
-                                     bg-[#ba1a1a]">
+                        12 km/h
 
-                        </span>
+                    </p>
 
-                        <span class="text-[11px] leading-[14px]
-                                     font-semibold tracking-[0.04em]">
+                    <p class="text-sm leading-relaxed
+                              text-[#596b50] mt-2">
 
-                            3 en stock critique
+                        Nord-Ouest · Brise faible
 
-                        </span>
+                    </p>
 
-                    </div>
+                </div>
 
-                </article>
+            </article>
 
-                <!-- KPI 2 -->
-                <article class="bg-white p-5 rounded-[4px]
-                                border border-[#c2c8c1]/70
-                                flex flex-col justify-between">
 
-                    <div class="flex flex-col">
+            <!-- Précipitations -->
+            <article class="relative overflow-hidden
+                            rounded-2xl p-4 min-h-[200px]
+                            bg-gradient-to-br
+                            from-[#f2faff] to-[#dff1f8]
+                            border border-[#cce5ef]
+                            shadow-sm
+                            flex flex-col">
 
-                        <span class="text-[11px] leading-[14px]
-                                     font-semibold text-[#596058]
-                                     uppercase tracking-wider">
+                <!-- Decoration -->
+                <div class="absolute -bottom-16 -right-10
+                            w-56 h-28 rounded-[50%]
+                            bg-[#bde4f1]/60
+                            -rotate-12 pointer-events-none">
+                </div>
 
-                            QUANTITÉ TOTALE
+                <i class="fa-solid fa-droplet
+                          absolute bottom-5 right-5
+                          text-[#86cde4]/40 text-xl">
+                </i>
 
-                        </span>
+                <div class="relative z-10">
 
-                        <div class="flex items-baseline gap-2 mt-2">
+                    <div class="flex items-center gap-3">
 
-                            <span class="font-['Source_Serif_4']
-                                         text-[32px] leading-10
-                                         font-semibold text-[#1b1c18]">
+                        <i class="fa-solid fa-droplet
+                                  text-2xl text-[#2499c5]">
+                        </i>
 
-                                412
+                        <h3 class="text-xs font-semibold
+                                   uppercase tracking-wide
+                                   text-[#245c72]">
 
-                            </span>
+                            Précipitations
 
-                            <span class="text-[13px] leading-[18px]
-                                         text-[#596058]">
-
-                                unités en stock
-
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="mt-4 pt-3
-                                border-t border-[#c2c8c1]/40">
-
-                        <span class="text-[13px] leading-[18px]
-                                     text-[#596058]">
-
-                            Réparties sur 4 zones d'ombrière
-
-                        </span>
+                        </h3>
 
                     </div>
 
-                </article>
+                    <p id="meteo-rain"
+                       class="font-['Source_Serif_4']
+                              text-[28px] font-semibold
+                              text-[#173c29] mt-5">
 
-                <!-- KPI 3 -->
-                <article class="bg-white p-5 rounded-[4px]
-                                border border-[#c2c8c1]/70
-                                flex flex-col justify-between">
+                        0 mm
 
-                    <div class="flex flex-col">
+                    </p>
 
-                        <span class="text-[11px] leading-[14px]
-                                     font-semibold text-[#596058]
-                                     uppercase tracking-wider">
+                    <p id="meteo-humidity"
+                       class="text-sm leading-relaxed
+                              text-[#48758a] mt-2">
 
-                            VALEUR DU STOCK
+                        Humidité relative 38%
 
-                        </span>
+                    </p>
 
-                        <div class="flex items-baseline gap-2 mt-2">
+                </div>
 
-                            <span class="font-['Source_Serif_4']
-                                         text-[32px] leading-10
-                                         font-semibold text-[#1b1c18]">
+            </article>
 
-                                28 740 DH
 
-                            </span>
+            <!-- Rayonnement -->
+            <article class="relative overflow-hidden
+                            rounded-2xl p-4 min-h-[200px]
+                            bg-gradient-to-br
+                            from-[#fffcf1] to-[#fff0ce]
+                            border border-[#f0dfb5]
+                            shadow-sm
+                            flex flex-col">
 
-                        </div>
+                <!-- Decoration -->
+                <div class="absolute -bottom-16 -right-10
+                            w-56 h-28 rounded-[50%]
+                            bg-[#ffdc87]/50
+                            -rotate-12 pointer-events-none">
+                </div>
 
-                        <span class="text-[13px] leading-[18px]
-                                     text-[#596058] mt-0.5">
+                <div class="relative z-10">
 
-                            valeur totale de l'inventaire
+                    <div class="flex items-center gap-3">
 
-                        </span>
+                        <i class="fa-regular fa-sun
+                                  text-2xl text-[#e9a317]">
+                        </i>
+
+                        <h3 class="text-xs font-semibold
+                                   uppercase tracking-wide
+                                   text-[#866423]">
+
+                            Rayonnement
+
+                        </h3>
 
                     </div>
 
-                    <div class="mt-4 pt-3
-                                border-t border-[#c2c8c1]/40">
+                    <p id="meteo-uv"
+                       class="font-['Source_Serif_4']
+                              text-[28px] font-semibold
+                              text-[#173c29] mt-5">
 
-                        <span class="text-[13px] leading-[18px]
-                                     text-[#596058]">
+                        Indice UV 6
 
-                            Dernière estimation aujourd'hui
+                    </p>
 
-                        </span>
+                    <p class="text-sm leading-relaxed
+                              text-[#79683e] mt-2">
 
+                        Ombrage préconisé 12h–16h
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- Conseil agronomique -->
+    <div class="relative overflow-hidden
+                flex flex-col sm:flex-row sm:items-center
+                gap-4 p-5 rounded-2xl
+                bg-gradient-to-r
+                from-[#f3f7ed] to-[#edf3e3]
+                border border-[#d4e0c6]">
+
+
+        <!-- Decoration -->
+        <i class="fa-solid fa-seedling
+                  absolute -bottom-5 right-3
+                  text-[110px] text-[#8db374]/15
+                  -rotate-12 pointer-events-none">
+        </i>
+
+
+        <!-- Icon -->
+        <div class="relative z-10 size-14 shrink-0
+                    rounded-xl bg-[#dfeacd]
+                    flex items-center justify-center
+                    text-[#38752c]">
+
+            <i class="fa-solid fa-seedling text-2xl"></i>
+
+        </div>
+
+
+        <!-- Content -->
+        <div class="relative z-10 sm:pl-4
+                    sm:border-l border-[#cbd9bd]">
+
+            <h3 class="font-['Source_Serif_4']
+                       text-xl font-semibold text-[#173c29]">
+
+                Consigne agronomique active
+
+            </h3>
+
+            <p id="meteo-advice"
+               class="text-sm leading-relaxed
+                      text-[#465744] mt-1">
+
+                Conditions normales : arrosage habituel prévu
+                en début de matinée (goutte-à-goutte).
+                Aucun risque de gelée.
+                Surveillance active recommandée des seuils
+                d'alerte Chergui à partir de 30 °C.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Inventaire des plantes -->
+<section class="flex flex-col gap-6 font-['Inter']">
+    <!-- Barre de recherche et filtres -->
+    <div class="bg-[#fffdf9] border border-[#e4e2dd] rounded-2xl p-4 shadow-[0_4px_18px_rgba(54,48,30,0.07)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row gap-3 flex-1 min-w-0">
+            <div class="relative flex-1 min-w-0">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#193325] pointer-events-none">search</span>
+                <input id="search-plants" type="search" aria-label="Rechercher une plante" placeholder="Rechercher par nom commun ou scientifique..." class="w-full h-11 rounded-xl border border-[#c2c8c1] bg-[#fbf9f3] pl-11 pr-3 text-sm text-[#1b1c18] placeholder:text-[#596058] focus:outline-none focus:ring-2 focus:ring-[#193325]/30">
+            </div>
+            <div class="relative sm:w-44 shrink-0">
+                <select id="filter-category" aria-label="Catégorie" class="w-full h-11 appearance-none rounded-xl border border-[#c2c8c1] bg-[#fbf9f3] pl-4 pr-9 text-sm text-[#1b1c18] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#193325]/30">
+                <option value="all">Toutes (3)</option>
+                <option value="interieur">Plante d'intérieur</option>
+                <option value="aromatique">Aromatique</option>
+                <option value="fruitier">Arbre fruitier</option>
+                <option value="succulente">Succulente</option>
+                <option value="ornementale">Ornementale</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#193325]">expand_more</span>
+            </div>
+            <div class="relative sm:w-44 shrink-0">
+                <select id="sort-plants" aria-label="Trier les plantes" class="w-full h-11 appearance-none rounded-xl border border-[#c2c8c1] bg-[#fbf9f3] pl-4 pr-9 text-sm text-[#1b1c18] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#193325]/30">
+                <option value="name-asc">Nom A-Z</option>
+                <option value="name-desc">Nom Z-A</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="price-desc">Prix décroissant</option>
+                <option value="qty-asc">Quantité croissante</option>
+                <option value="qty-desc">Quantité décroissante</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#193325]">expand_more</span>
+            </div>
+        </div>
+        <span id="plant-count" class="self-start xl:self-auto inline-flex items-center gap-2 rounded-full bg-[#e4e8cf] px-4 py-2.5 text-sm font-medium text-[#344528] whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]">eco</span>
+            3 plantes répertoriées
+        </span>
+    </div>
+
+    <!-- Grille des 4 plantes -->
+    <section id="plant-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Basilic -->
+        <article data-category="aromatique" class="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dd] bg-[#fffdf9] shadow-[0_4px_14px_rgba(54,48,30,0.08)] transition-shadow duration-300 hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAAIBjOcn0jKRpSqqeMBh8KsuGEy6w1Zo2EBM_rFA067UclidG0-W2492uJTyxMCrjm9o1s3QaKL32YllX-kRw79SIDPWp90ncFMumviCVFFQ-rJh0_eHqL1jytdAY2dg5OHa4S_5z4fYcs-KaacYWD49BuTMmJF-qKIOQSnV-OumQf9wpQBtm0OQYuMOJWC5k3beS9TEMZ0Fiw2JqI_Sc_sMVZC1P2O7fodkjyp0" alt="Basilic en pot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="flex flex-1 flex-col p-4 xl:p-5">
+                <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">Basilic</h3>
+                <p class="mt-1 text-sm italic text-[#596058]">Ocimum basilicum</p>
+                <div class="flex flex-wrap items-center gap-2 mt-4 mb-5">
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#e4e8cf] px-2.5 py-1.5 text-xs font-medium text-[#344528]">
+                        <span class="material-symbols-outlined text-[18px]">eco</span>
+                        Aromatique
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f3e8d9] px-2.5 py-1.5 text-xs font-medium text-[#795321]">
+                        <span class="material-symbols-outlined text-[18px] text-[#a46b16]">wb_sunny</span>
+                        Soleil
+                    </span>
+                </div>
+                <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-sm text-[#1b1c18]">Qté : 40</span>
+                        <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">15 DH</span>
                     </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" aria-label="Modifier Basilic" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
+                            <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button type="button" aria-label="Supprimer Basilic" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
+                            <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
 
-                </article>
+        <!-- Menthe verte -->
+        <article data-category="aromatique" class="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dd] bg-[#fffdf9] shadow-[0_4px_14px_rgba(54,48,30,0.08)] transition-shadow duration-300 hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm8kNDyZJPrBhK3E3LcBEM4EUjiHp9j7PYEYcMRhN4_gt8a5ZGZ5AqhJ2q65Reuqs08cab4MwiEcepCGQsE4U_DjjdzkrhOvc7939pCC4rWmPxEnQPCywNfR3ytzNrkm4i65lXwP4P1aE3Lus2MDPyYvW3mM5hjkHs9-YNTAbi7u1oKc4EJHFDv4xM8CkYoLoHHJeSIq650pAuAyf-5U6EXL5FdpbBcwKnoMrhTho" alt="Menthe verte en pot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="flex flex-1 flex-col p-4 xl:p-5">
+                <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">Menthe verte</h3>
+                <p class="mt-1 text-sm italic text-[#596058]">Mentha spicata</p>
+                <div class="flex flex-wrap items-center gap-2 mt-4 mb-5">
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#e4e8cf] px-2.5 py-1.5 text-xs font-medium text-[#344528]">
+                        <span class="material-symbols-outlined text-[18px]">eco</span>
+                        Aromatique
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f3e8d9] px-2.5 py-1.5 text-xs font-medium text-[#795321]">
+                        <span class="material-symbols-outlined text-[18px] text-[#a46b16]">wb_sunny</span>
+                        Soleil
+                    </span>
+                </div>
+                <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-sm text-[#1b1c18]">Qté : 32</span>
+                        <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">12 DH</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" aria-label="Modifier Menthe verte" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
+                            <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button type="button" aria-label="Supprimer Menthe verte" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
+                            <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
 
-            </section>
+        <!-- Citronnier -->
+        <article data-category="fruitier" class="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dd] bg-[#fffdf9] shadow-[0_4px_14px_rgba(54,48,30,0.08)] transition-shadow duration-300 hover:shadow-lg">
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwmo-F0EYwyTbFN2kz-M4hwKTWd-vxo6Wn97Q80yH-VL0zo3HDKUkUbSVdQjlgexEEMebMIvsYw2TahcloRvehdxhsOmfMRxzl1b_X1SogI4BpRJAO974g5B1pOjPH2HZqVA97z3Tk3Hn_1GJljM-re2ABbIRNJSDddPzNSpqFtSKHPvhSWpwO3Q-anSATx2sF8K5mFXp3xB12AD7dA0ErvamVyKOuhFAHTlzxasg" alt="Citronnier en pot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="flex flex-1 flex-col p-4 xl:p-5">
+                <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">Citronnier</h3>
+                <p class="mt-1 text-sm italic text-[#596058]">Citrus limon</p>
+                <div class="flex flex-wrap items-center gap-2 mt-4 mb-5">
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#e4e8cf] px-2.5 py-1.5 text-xs font-medium text-[#344528]">
+                        <span class="material-symbols-outlined text-[18px]">park</span>
+                        Arbre fruitier
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f3e8d9] px-2.5 py-1.5 text-xs font-medium text-[#795321]">
+                        <span class="material-symbols-outlined text-[18px] text-[#a46b16]">wb_sunny</span>
+                        Plein soleil
+                    </span>
+                </div>
+                <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="text-sm text-[#1b1c18]">Qté : 14</span>
+                        <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">180 DH</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" aria-label="Modifier Citronnier" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
+                            <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                        <button type="button" aria-label="Supprimer Citronnier" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
+                            <span class="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        
+        
+
+    </section>
+</section>
+
 
         </div>
 
     </main>
-
+  <footer class="w-full bg-[#f5f3ed] border-t border-[#e4e2dd] py-[1.5rem]">
+   <div class="max-w-[1200px] mx-auto px-[1.5rem] flex flex-col sm:flex-row items-center justify-between gap-[1rem]">
+    <div class="flex items-center gap-[0.5rem]">
+     <span class="font-['Source_Serif_4'] text-[16px] leading-[24px] font-semibold text-[#193325]">
+      FloraDesk
+     </span>
+     <span class="text-[#727973] font-['Inter'] text-[13px] leading-[18px] font-normal">
+      · Registre d'exploitation agricole &amp; pépinière
+     </span>
+    </div>
+    <div class="flex items-center gap-[1.5rem]">
+     <span class="font-['Inter'] text-[13px] leading-[18px] font-medium text-[#596058]">
+      Région Marrakech-Safi · Zone A4
+     </span>
+     <span class="font-['Inter'] text-[13px] leading-[18px] font-normal text-[#424843]">
+      © 2024 FloraDesk Maroc
+     </span>
+    </div>
+   </div>
+  </footer>
 </body>
 
 </html>
