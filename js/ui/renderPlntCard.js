@@ -49,7 +49,7 @@ article.innerHTML=` <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee
                 </div>
                 <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
                     <div class="flex flex-col gap-0.5">
-                        <span class="text-sm text-[ ${plant.quantity>3?'#1b1c18':'#dc2626'}]">Qté : ${plant.quantity}</span>
+                        <span class="text-sm text-[${plant.quantity>3?'#1b1c18':'#dc2626'}]">Qté : ${plant.quantity}</span>
                         <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">${plant.price} DH</span>
                     </div>
                     <div class="flex items-center gap-2">
