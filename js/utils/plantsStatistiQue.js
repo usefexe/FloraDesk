@@ -2,6 +2,7 @@
 export function espeseCount(plants){
   let pl =[]
   let count = 0
+  console.log(plants)
   plants.forEach(el => {
    if(el.quantity>0&&!pl.includes(el.scientificName)){
     count ++

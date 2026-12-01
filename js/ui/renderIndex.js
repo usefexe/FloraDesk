@@ -9,7 +9,8 @@ import { renderStatisque } from "./renderStatistique.js";
 
 export async function renderIndex(){
     const plants= await getPlants()
-    localStorage.setItem('plants',JSON.stringify(plants))
+
+   
     renderStatisque(plants)
     renderPlantsGrille()
     paginationEvent()

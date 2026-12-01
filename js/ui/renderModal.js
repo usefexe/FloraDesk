@@ -1,3 +1,5 @@
+import { closeModal } from "../event/closeModal.js";
+
 export function renderModal(edit, plantstoedit) {
 
     const div = document.createElement('div');
@@ -372,5 +374,5 @@ export function renderModal(edit, plantstoedit) {
     `;
 
     document.body.appendChild(div);
-   
+   closeModal()
 }
