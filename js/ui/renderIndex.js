@@ -1,4 +1,5 @@
 import { getPlants } from "../data/getPlants.js";
+import { searchFilterEvent } from "../event/search-filter.js";
 import { paginationEvent } from "../utils/pagination.js";
 import { renderPlantsGrille } from "./renderPlantsGrille.js";
 import { renderStatisque } from "./renderStatistique.js";
@@ -10,4 +11,5 @@ export async function renderIndex(){
     renderStatisque(plants)
     renderPlantsGrille()
     paginationEvent()
+    searchFilterEvent()
 }
