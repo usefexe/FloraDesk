@@ -372,4 +372,5 @@ export function renderModal(edit, plantstoedit) {
     `;
 
     document.body.appendChild(div);
+   
 }
