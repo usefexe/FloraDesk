@@ -13,7 +13,8 @@ export function renderPlantsGrille(){
      const  plants=pl.filter((el)=>{
         const qte= el.quantity>0
         const search = el.name.toLowerCase().includes(searchFilter.searchValue)||el.scientificName.toLowerCase().includes(searchFilter.searchValue)
-        return qte && search
+        const filterBycat= searchFilter.filterBycategory==='all'||searchFilter.filterBycategory===el.category
+        return qte && search && filterBycat
 })
        updatePagination(plants) 
        plantgrid.innerHTML=''

@@ -10,6 +10,8 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>   
+<script src="./js/index.js" type="module" defer></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,7 +208,7 @@
 
                 <span class="font-['Source_Serif_4']
                              text-[44px] leading-none
-                             font-semibold text-[#173c29]">
+                             font-semibold text-[#173c29]" id="espeseCount">
                     18
                 </span>
 
@@ -278,7 +280,7 @@
 
                 <span class="font-['Source_Serif_4']
                              text-[44px] leading-none
-                             font-semibold text-[#173c29]">
+                             font-semibold text-[#173c29]"  id="qantiteTotal">
                     412
                 </span>
 
@@ -347,7 +349,7 @@
                 <span class="font-['Source_Serif_4']
                              text-[clamp(28px,3vw,44px)]
                              leading-none font-semibold
-                             text-[#173c29]">
+                             text-[#173c29]" id="piceTotal">
                     28 740 DH
                 </span>
 
@@ -863,11 +865,11 @@
             <div class="relative sm:w-44 shrink-0">
                 <select id="filter-category" aria-label="Catégorie" class="w-full h-11 appearance-none rounded-xl border border-[#c2c8c1] bg-[#fbf9f3] pl-4 pr-9 text-sm text-[#1b1c18] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#193325]/30">
                 <option value="all">Toutes (3)</option>
-                <option value="interieur">Plante d'intérieur</option>
-                <option value="aromatique">Aromatique</option>
-                <option value="fruitier">Arbre fruitier</option>
-                <option value="succulente">Succulente</option>
-                <option value="ornementale">Ornementale</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Ornementale</option>
                 </select>
                 <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#193325]">expand_more</span>
             </div>
@@ -885,122 +887,46 @@
         </div>
         <span id="plant-count" class="self-start xl:self-auto inline-flex items-center gap-2 rounded-full bg-[#e4e8cf] px-4 py-2.5 text-sm font-medium text-[#344528] whitespace-nowrap">
             <span class="material-symbols-outlined text-[20px]">eco</span>
-            3 plantes répertoriées
+            <span id="plant-counts">0</span> plantes répertoriées
         </span>
     </div>
 
     <!-- Grille des 4 plantes -->
     <section id="plant-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Basilic -->
-        <article data-category="aromatique" class="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dd] bg-[#fffdf9] shadow-[0_4px_14px_rgba(54,48,30,0.08)] transition-shadow duration-300 hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAAIBjOcn0jKRpSqqeMBh8KsuGEy6w1Zo2EBM_rFA067UclidG0-W2492uJTyxMCrjm9o1s3QaKL32YllX-kRw79SIDPWp90ncFMumviCVFFQ-rJh0_eHqL1jytdAY2dg5OHa4S_5z4fYcs-KaacYWD49BuTMmJF-qKIOQSnV-OumQf9wpQBtm0OQYuMOJWC5k3beS9TEMZ0Fiw2JqI_Sc_sMVZC1P2O7fodkjyp0" alt="Basilic en pot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-            </div>
-            <div class="flex flex-1 flex-col p-4 xl:p-5">
-                <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">Basilic</h3>
-                <p class="mt-1 text-sm italic text-[#596058]">Ocimum basilicum</p>
-                <div class="flex flex-wrap items-center gap-2 mt-4 mb-5">
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#e4e8cf] px-2.5 py-1.5 text-xs font-medium text-[#344528]">
-                        <span class="material-symbols-outlined text-[18px]">eco</span>
-                        Aromatique
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f3e8d9] px-2.5 py-1.5 text-xs font-medium text-[#795321]">
-                        <span class="material-symbols-outlined text-[18px] text-[#a46b16]">wb_sunny</span>
-                        Soleil
-                    </span>
-                </div>
-                <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
-                    <div class="flex flex-col gap-0.5">
-                        <span class="text-sm text-[#1b1c18]">Qté : 40</span>
-                        <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">15 DH</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" aria-label="Modifier Basilic" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
-                            <span class="material-symbols-outlined text-[20px]">edit</span>
-                        </button>
-                        <button type="button" aria-label="Supprimer Basilic" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
-                            <span class="material-symbols-outlined text-[20px]">delete</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Menthe verte -->
-        <article data-category="aromatique" class="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dd] bg-[#fffdf9] shadow-[0_4px_14px_rgba(54,48,30,0.08)] transition-shadow duration-300 hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm8kNDyZJPrBhK3E3LcBEM4EUjiHp9j7PYEYcMRhN4_gt8a5ZGZ5AqhJ2q65Reuqs08cab4MwiEcepCGQsE4U_DjjdzkrhOvc7939pCC4rWmPxEnQPCywNfR3ytzNrkm4i65lXwP4P1aE3Lus2MDPyYvW3mM5hjkHs9-YNTAbi7u1oKc4EJHFDv4xM8CkYoLoHHJeSIq650pAuAyf-5U6EXL5FdpbBcwKnoMrhTho" alt="Menthe verte en pot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-            </div>
-            <div class="flex flex-1 flex-col p-4 xl:p-5">
-                <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">Menthe verte</h3>
-                <p class="mt-1 text-sm italic text-[#596058]">Mentha spicata</p>
-                <div class="flex flex-wrap items-center gap-2 mt-4 mb-5">
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#e4e8cf] px-2.5 py-1.5 text-xs font-medium text-[#344528]">
-                        <span class="material-symbols-outlined text-[18px]">eco</span>
-                        Aromatique
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f3e8d9] px-2.5 py-1.5 text-xs font-medium text-[#795321]">
-                        <span class="material-symbols-outlined text-[18px] text-[#a46b16]">wb_sunny</span>
-                        Soleil
-                    </span>
-                </div>
-                <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
-                    <div class="flex flex-col gap-0.5">
-                        <span class="text-sm text-[#1b1c18]">Qté : 32</span>
-                        <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">12 DH</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" aria-label="Modifier Menthe verte" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
-                            <span class="material-symbols-outlined text-[20px]">edit</span>
-                        </button>
-                        <button type="button" aria-label="Supprimer Menthe verte" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
-                            <span class="material-symbols-outlined text-[20px]">delete</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Citronnier -->
-        <article data-category="fruitier" class="group min-w-0 flex flex-col overflow-hidden rounded-2xl border border-[#e4e2dd] bg-[#fffdf9] shadow-[0_4px_14px_rgba(54,48,30,0.08)] transition-shadow duration-300 hover:shadow-lg">
-            <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
-                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwmo-F0EYwyTbFN2kz-M4hwKTWd-vxo6Wn97Q80yH-VL0zo3HDKUkUbSVdQjlgexEEMebMIvsYw2TahcloRvehdxhsOmfMRxzl1b_X1SogI4BpRJAO974g5B1pOjPH2HZqVA97z3Tk3Hn_1GJljM-re2ABbIRNJSDddPzNSpqFtSKHPvhSWpwO3Q-anSATx2sF8K5mFXp3xB12AD7dA0ErvamVyKOuhFAHTlzxasg" alt="Citronnier en pot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-            </div>
-            <div class="flex flex-1 flex-col p-4 xl:p-5">
-                <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">Citronnier</h3>
-                <p class="mt-1 text-sm italic text-[#596058]">Citrus limon</p>
-                <div class="flex flex-wrap items-center gap-2 mt-4 mb-5">
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#e4e8cf] px-2.5 py-1.5 text-xs font-medium text-[#344528]">
-                        <span class="material-symbols-outlined text-[18px]">park</span>
-                        Arbre fruitier
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-[#f3e8d9] px-2.5 py-1.5 text-xs font-medium text-[#795321]">
-                        <span class="material-symbols-outlined text-[18px] text-[#a46b16]">wb_sunny</span>
-                        Plein soleil
-                    </span>
-                </div>
-                <div class="mt-auto border-t border-[#e4e2dd] pt-4 flex items-center justify-between gap-2">
-                    <div class="flex flex-col gap-0.5">
-                        <span class="text-sm text-[#1b1c18]">Qté : 14</span>
-                        <span class="font-['Source_Serif_4'] text-xl font-bold text-[#193325]">180 DH</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" aria-label="Modifier Citronnier" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
-                            <span class="material-symbols-outlined text-[20px]">edit</span>
-                        </button>
-                        <button type="button" aria-label="Supprimer Citronnier" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
-                            <span class="material-symbols-outlined text-[20px]">delete</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        
-        
-
+       
     </section>
 </section>
+<!-- Pagination -->
+<div class="flex items-center justify-center gap-4 py-6">
+
+    <button id="prev-page" type="button"
+        aria-label="Page précédente"
+        class="size-9 flex items-center justify-center rounded-lg border border-[#e4e2dd] text-[#193325] hover:bg-[#e4e8da] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+
+        <span class="material-symbols-outlined text-[20px]">
+            chevron_left
+        </span>
+
+    </button>
+
+    <span class="text-sm font-medium text-[#596058]">
+        <span id="current-page" class="font-semibold text-[#193325]">1</span>
+        /
+        <span id="total-pages">3</span>
+    </span>
+
+    <button id="next-page" type="button"
+        aria-label="Page suivante"
+        class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#193325] hover:bg-[#d4ddc5] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+
+        <span class="material-symbols-outlined text-[20px]">
+            chevron_right
+        </span>
+
+    </button>
+
+</div>
 
 
         </div>

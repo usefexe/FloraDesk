@@ -1,6 +1,6 @@
 export const searchFilter={
  searchValue:'',
- filterBycategory:'touts',
+ filterBycategory:'all',
  filterBySort:null
 
 }

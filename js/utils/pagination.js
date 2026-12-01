@@ -17,9 +17,11 @@ function checkButton(){
 
 export function updatePagination(plants){
     pagination.totalPage=Math.ceil(plants.length/6)
+  
     totalRepoPages.textContent= pagination.totalPage
     currentRepoPage.textContent=pagination.curentPage
     checkButton() 
+   
 }
 
 export function paginationEvent(){
