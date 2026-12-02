@@ -1,5 +1,6 @@
 import { getVilleCordone } from "../data/getVilleCordone.js";
 import { getVilleMeto } from "../event/getVilleMeteo.js";
+import { renderMeteoError } from "./renderMetoerror.js";
 
 
 export async function searchVilleWeather(ville){
@@ -10,11 +11,11 @@ export async function searchVilleWeather(ville){
        const latitude = cordone.results[0].latitude
        const meteo = await getVilleMeto(longitude,latitude)
        if(meteo?.error){
-        console.log(meteo)
+        renderMeteoError({text:'erreur au cours de chargement', raison:meteo.error.message})
        }else{
          console.log(meteo.message)
        }
       }else{
-       console.log('ville introuvable')
+       renderMeteoError({text:'Ville introuvable', raison:'Vérifiez l’orthographe ou recherchez une autre commune.'})
       }
 }
