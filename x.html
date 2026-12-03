@@ -1,0 +1,266 @@
+<html>
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloraDesk | Inventaire</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>   
+<script src="./js/index.js" type="module" defer></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap"
+          rel="stylesheet">
+
+</head>
+     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+
+        <!-- Température principale -->
+    
+
+
+        <!-- Indicateurs météo -->
+        <div class="lg:col-span-7 grid grid-cols-1
+                    sm:grid-cols-3 gap-4">
+
+
+            <!-- Vent -->
+            <article class="relative overflow-hidden
+                            rounded-2xl p-4 min-h-[200px]
+                            bg-gradient-to-br
+                            from-[#f7faf2] to-[#eaf1dc]
+                            border border-[#d8e4c9]
+                            shadow-sm
+                            flex flex-col">
+
+                <!-- Decoration -->
+                <div class="absolute -bottom-16 -right-10
+                            w-56 h-28 rounded-[50%]
+                            bg-[#d6e5bc]/70
+                            -rotate-12 pointer-events-none">
+                </div>
+
+                <div class="relative z-10">
+
+                    <div class="flex items-center gap-3">
+
+                        <i class="fa-solid fa-wind
+                                  text-2xl text-[#43812d]">
+                        </i>
+
+                        <h3 class="text-xs font-semibold
+                                   uppercase tracking-wide
+                                   text-[#34522a]">
+
+                            Vent
+
+                        </h3>
+
+                    </div>
+
+                    <p id="meteo-wind"
+                       class="font-['Source_Serif_4']
+                              text-[28px] font-semibold
+                              text-[#173c29] mt-5">
+
+                        12 km/h
+
+                    </p>
+
+                    <p class="text-sm leading-relaxed
+                              text-[#596b50] mt-2">
+
+                        Nord-Ouest · Brise faible
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- Précipitations -->
+            <article class="relative overflow-hidden
+                            rounded-2xl p-4 min-h-[200px]
+                            bg-gradient-to-br
+                            from-[#f2faff] to-[#dff1f8]
+                            border border-[#cce5ef]
+                            shadow-sm
+                            flex flex-col">
+
+                <!-- Decoration -->
+                <div class="absolute -bottom-16 -right-10
+                            w-56 h-28 rounded-[50%]
+                            bg-[#bde4f1]/60
+                            -rotate-12 pointer-events-none">
+                </div>
+
+                <i class="fa-solid fa-droplet
+                          absolute bottom-5 right-5
+                          text-[#86cde4]/40 text-xl">
+                </i>
+
+                <div class="relative z-10">
+
+                    <div class="flex items-center gap-3">
+
+                        <i class="fa-solid fa-droplet
+                                  text-2xl text-[#2499c5]">
+                        </i>
+
+                        <h3 class="text-xs font-semibold
+                                   uppercase tracking-wide
+                                   text-[#245c72]">
+
+                            Précipitations
+
+                        </h3>
+
+                    </div>
+
+                    <p id="meteo-rain"
+                       class="font-['Source_Serif_4']
+                              text-[28px] font-semibold
+                              text-[#173c29] mt-5">
+
+                        0 mm
+
+                    </p>
+
+                    <p id="meteo-humidity"
+                       class="text-sm leading-relaxed
+                              text-[#48758a] mt-2">
+
+                        Humidité relative 38%
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- Rayonnement -->
+            <article class="relative overflow-hidden
+                            rounded-2xl p-4 min-h-[200px]
+                            bg-gradient-to-br
+                            from-[#fffcf1] to-[#fff0ce]
+                            border border-[#f0dfb5]
+                            shadow-sm
+                            flex flex-col">
+
+                <!-- Decoration -->
+                <div class="absolute -bottom-16 -right-10
+                            w-56 h-28 rounded-[50%]
+                            bg-[#ffdc87]/50
+                            -rotate-12 pointer-events-none">
+                </div>
+
+                <div class="relative z-10">
+
+                    <div class="flex items-center gap-3">
+
+                        <i class="fa-regular fa-sun
+                                  text-2xl text-[#e9a317]">
+                        </i>
+
+                        <h3 class="text-xs font-semibold
+                                   uppercase tracking-wide
+                                   text-[#866423]">
+
+                            Rayonnement
+
+                        </h3>
+
+                    </div>
+
+                    <p id="meteo-uv"
+                       class="font-['Source_Serif_4']
+                              text-[28px] font-semibold
+                              text-[#173c29] mt-5">
+
+                        Indice UV 6
+
+                    </p>
+
+                    <p class="text-sm leading-relaxed
+                              text-[#79683e] mt-2">
+
+                        Ombrage préconisé 12h–16h
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+
+    <!-- Conseil agronomique -->
+    <div class="relative overflow-hidden
+                flex flex-col sm:flex-row sm:items-center
+                gap-4 p-5 rounded-2xl
+                bg-gradient-to-r
+                from-[#f3f7ed] to-[#edf3e3]
+                border border-[#d4e0c6]">
+
+
+        <!-- Decoration -->
+        <i class="fa-solid fa-seedling
+                  absolute -bottom-5 right-3
+                  text-[110px] text-[#8db374]/15
+                  -rotate-12 pointer-events-none">
+        </i>
+
+
+        <!-- Icon -->
+        <div class="relative z-10 size-14 shrink-0
+                    rounded-xl bg-[#dfeacd]
+                    flex items-center justify-center
+                    text-[#38752c]">
+
+            <i class="fa-solid fa-seedling text-2xl"></i>
+
+        </div>
+
+
+        <!-- Content -->
+        <div class="relative z-10 sm:pl-4
+                    sm:border-l border-[#cbd9bd]">
+
+            <h3 class="font-['Source_Serif_4']
+                       text-xl font-semibold text-[#173c29]">
+
+                Consigne agronomique active
+
+            </h3>
+
+            <p id="meteo-advice"
+               class="text-sm leading-relaxed
+                      text-[#465744] mt-1">
+
+                Conditions normales : arrosage habituel prévu
+                en début de matinée (goutte-à-goutte).
+                Aucun risque de gelée.
+                Surveillance active recommandée des seuils
+                d'alerte Chergui à partir de 30 °C.
+
+            </p>
+
+        </div>
+
+    </div>
+</html>

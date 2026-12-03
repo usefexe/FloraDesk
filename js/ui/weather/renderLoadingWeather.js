@@ -4,6 +4,7 @@ export function renderLoadingWeather(){
  meteocontinair.innerHTML=''
   const div = document.createElement('div')
  div.classList.add(
+  'flex',
 "rounded-2xl",
   "border",
   "border-dashed",
