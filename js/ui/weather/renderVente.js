@@ -7,6 +7,8 @@ export function renderWind(vente,derc){
   "overflow-hidden",
   "rounded-2xl",
   "p-4",
+   'col-span-4',
+    'sm:col-span-4',
   "min-h-[200px]",
   "bg-gradient-to-br",
   "from-[#f7faf2]",
@@ -18,10 +20,11 @@ export function renderWind(vente,derc){
   "flex-col",
   "justify-between",
   "gap-4",
-  "lg:col-span-4",
+  "lg:col-span-1",
+
 "min-w-0"
 );
-article.innerHTML=` <div class="absolute -bottom-16 -right-10
+article.innerHTML=`<div class="absolute -bottom-16 -right-10
                             w-56 h-28 rounded-[50%]
                             bg-[#d6e5bc]/70
                             -rotate-12 pointer-events-none">

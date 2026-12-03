@@ -40,12 +40,14 @@ export const weatherConditions = {
 export function renderTempuratue(tmp,ville,wthrcode){
  const div = document.createElement('div')
  div.classList.add(
- "lg:col-span-8",
+ "lg:col-span-1",
+  'col-span-4',
   "relative",
   "overflow-hidden",
   "min-h-[220px]",
   "rounded-2xl",
   "p-5",
+    'sm:col-span-4',
   "bg-gradient-to-br",
   "from-[#fdfcf8]",
   "to-[#f9edce]",
