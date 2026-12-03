@@ -17,6 +17,7 @@ export async function searchVilleWeather(ville){
        }else{
          
          renderWeather(meteo.current,ville,meteo.daily.uv_index_max[0])
+         localStorage.setItem('ville',JSON.stringify(ville))
        }
       }else{
        renderMeteoError({text:'Ville introuvable', raison:'Vérifiez l’orthographe ou recherchez une autre commune.'})

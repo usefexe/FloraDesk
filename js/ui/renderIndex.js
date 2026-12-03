@@ -3,7 +3,9 @@ import { getPlants } from "../data/getPlants.js";
 import { addPlant } from "../event/addPlant.js";
 import { searchFilterEvent } from "../event/search-filter.js";
 import { searchMetionEvnet } from "../event/searchMetio.js";
+import { selectVille } from "../event/selectVille.js";
 import { paginationEvent } from "../utils/pagination.js";
+import { firstRenderWeather } from "./firstRenderWeather.js";
 import { renderPlantsGrille } from "./renderPlantsGrille.js";
 import { renderStatisque } from "./renderStatistique.js";
 
@@ -18,5 +20,7 @@ export async function renderIndex(){
     searchFilterEvent()
     addPlant()
     searchMetionEvnet()
+    firstRenderWeather()
+    selectVille()
    
 }
