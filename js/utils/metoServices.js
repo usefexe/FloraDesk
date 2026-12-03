@@ -78,3 +78,30 @@ export function getUVInfo(uv) {
     };
   }
 }
+
+export function getAgronomicAdvice(current) {
+  const temperature = current.temperature_2m;
+  const rain = current.precipitation;
+
+  const advices = [];
+
+ 
+  if (rain > 0) {
+    advices.push(
+      "Des précipitations sont enregistrées. Vérifiez l'humidité du sol avant l'arrosage."
+    );
+  } else {
+    advices.push(
+      "Aucune précipitation enregistrée. Vérifiez l'humidité du sol avant l'arrosage."
+    );
+  }
+
+  // Vérifier la température
+  if (temperature >= 30) {
+    advices.push(
+      "Température élevée : surveillance du Chergui recommandée à partir de 30 °C."
+    );
+  }
+
+  return advices.join("\n ");
+}

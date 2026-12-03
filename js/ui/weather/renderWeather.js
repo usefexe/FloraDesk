@@ -1,3 +1,4 @@
+import { renderAdvice } from "./renderAdvice.js"
 import { renderPartic } from "./renderParticipation.js"
 import { renderRayonemnt } from "./renderRaynoment.js"
 import { renderTempuratue } from "./renderTempuratue.js"
@@ -12,6 +13,7 @@ export function renderWeather(weather,ville,rv){
   const windSection = renderWind(weather.wind_speed_10m,weather.wind_direction_10m)
   const precipitationSection= renderPartic(weather.precipitation,weather.relative_humidity_2m)
   const rayonmentSection= renderRayonemnt(rv)
-  div.append(tempuresection,windSection,precipitationSection,rayonmentSection)
+  const adviceSection= renderAdvice(weather)
+  div.append(tempuresection,windSection,precipitationSection,rayonmentSection,adviceSection)
   meteocontinair.appendChild(div)
 }
