@@ -11,7 +11,7 @@ export async function getPlants(id = '') {
             return data.data
       
         } catch (erreur) {
-            console.log(erreur)
+            
             return undefined
         }
 
