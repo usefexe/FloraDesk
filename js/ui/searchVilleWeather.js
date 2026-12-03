@@ -15,8 +15,8 @@ export async function searchVilleWeather(ville){
        if(meteo?.error){
         renderMeteoError({text:'erreur au cours de chargement', raison:meteo.error})
        }else{
-         console.log(meteo)
-         renderWeather(meteo.current,ville)
+         
+         renderWeather(meteo.current,ville,meteo.daily.uv_index_max[0])
        }
       }else{
        renderMeteoError({text:'Ville introuvable', raison:'Vérifiez l’orthographe ou recherchez une autre commune.'})

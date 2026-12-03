@@ -8,7 +8,7 @@ export function renderWind(vente,derc){
   "rounded-2xl",
   "p-4",
    'col-span-4',
-    'sm:col-span-4',
+    'sm:col-span-2',
   "min-h-[200px]",
   "bg-gradient-to-br",
   "from-[#f7faf2]",

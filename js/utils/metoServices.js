@@ -42,3 +42,39 @@ export function getWindDescription(speed) {
     return "Vent fort";
   }
 }
+
+export function getUVInfo(uv) {
+  if (!Number.isFinite(uv)) {
+    return {
+      level: "Indisponible",
+      advice: "Indice UV non disponible."
+    };
+  }
+
+  if (uv <= 2) {
+    return {
+      level: "Faible",
+      advice: "Risque faible. Profitez du soleil avec prudence."
+    };
+  } else if (uv <= 5) {
+    return {
+      level: "Modéré",
+      advice: "Protection recommandée pendant les heures ensoleillées."
+    };
+  } else if (uv <= 7) {
+    return {
+      level: "Élevé",
+      advice: "Ombrage recommandé et protection solaire."
+    };
+  } else if (uv <= 10) {
+    return {
+      level: "Très élevé",
+      advice: "Privilégiez l'ombre et limitez l'exposition au soleil."
+    };
+  } else {
+    return {
+      level: "Extrême",
+      advice: "Évitez autant que possible l'exposition directe au soleil."
+    };
+  }
+}
