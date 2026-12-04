@@ -56,11 +56,11 @@ article.innerHTML=` <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee
                         <button type="button" aria-label="Modifier Citronnier" class="size-9 flex items-center justify-center rounded-lg bg-[#e4e8da] text-[#344528] hover:bg-[#d4ddc5] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#193325]">
                             <span class="material-symbols-outlined text-[20px]">edit</span>
                         </button>
-                        <button type="button" aria-label="Supprimer Citronnier" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
+                        <button type="button" data-id='${plant.id}' data-action="delete" aria-label="Supprimer ${plant.name}" class="size-9 flex items-center justify-center rounded-lg bg-[#f6e9e2] border border-[#eed6ca] text-[#914b32] hover:bg-[#ffdad6] hover:text-[#ba1a1a] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[#ba1a1a]">
                             <span class="material-symbols-outlined text-[20px]">delete</span>
                         </button>
                     </div>
-                </div>
+                
             </div>`
             return article
 

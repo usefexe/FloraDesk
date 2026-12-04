@@ -8,19 +8,20 @@ import { paginationEvent } from "../utils/pagination.js";
 import { firstRenderWeather } from "./firstRenderWeather.js";
 import { renderPlantsGrille } from "./renderPlantsGrille.js";
 import { renderStatisque } from "./renderStatistique.js";
-
+import { suprimerModierPlant } from "../event/mdofierSuprimerpalnt.js";
 
 export async function renderIndex(){
     const plants= await getPlants()
-
+  
    
     renderStatisque(plants)
-    renderPlantsGrille()
+    renderPlantsGrille(plants)
     paginationEvent()
     searchFilterEvent()
     addPlant()
     searchMetionEvnet()
     firstRenderWeather()
     selectVille()
+    suprimerModierPlant()
    
 }

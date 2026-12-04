@@ -8,6 +8,7 @@ export async function getPlants(id = '') {
             const data = await axios.get(
                 `http://localhost:3000/plants/${id}`
             )
+            
             return data.data
       
         } catch (erreur) {
