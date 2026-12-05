@@ -13,6 +13,7 @@ export function sortPlants(plants, sortValue) {
 
         "qty-desc": (a, b) => b.quantity - a.quantity
     };
+   
 
     return plants.sort(
         comparators[sortValue] 

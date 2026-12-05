@@ -1,6 +1,5 @@
 import { closeModal } from "../event/closeModal.js";
-
-export function renderModal(edit, plantstoedit) {
+export function renderModal(plant) {
 
     const div = document.createElement('div');
 
@@ -31,11 +30,11 @@ export function renderModal(edit, plantstoedit) {
 
                 <h2 id="modal-title"
                     class="font-['Source_Serif_4'] text-2xl font-semibold text-[#193325]">
-                    ${edit ? 'Modifier' : 'Ajouter'} une plante
+                    ${plant ? 'Modifier' : 'Ajouter'} une plante
                 </h2>
 
                 <p class="text-sm text-[#596058]">
-                    Renseignez les informations de la ${edit ? '' : 'nouvelle'} référence.
+                    Renseignez les informations de la ${plant ? '' : 'nouvelle '}référence.
                 </p>
 
             </div>
@@ -358,11 +357,11 @@ export function renderModal(edit, plantstoedit) {
 
                 </button>
 
-                <button id="submit-plant-btn"
+                <button id="submit-plant-btn"   data-id='${plant ? plant.id : ''}'
                     type="submit"
                     class="h-10 px-5 rounded-lg bg-[#193325] text-white text-sm font-medium hover:bg-[#2f4a3a] cursor-pointer transition-colors">
 
-                    ${edit ? 'Modifier' : 'Ajouter'}
+                    ${plant ? 'Modifier' : 'Ajouter'}
 
                 </button>
 
@@ -374,5 +373,18 @@ export function renderModal(edit, plantstoedit) {
     `;
 
     document.body.appendChild(div);
-   closeModal()
+
+    // Si une plante est passée, on remplit le formulaire
+    if (plant) {
+        document.getElementById('plant-name').value = plant.name;
+        document.getElementById('plant-scientific-name').value = plant.scientificName;
+        document.getElementById('plant-category').value = plant.category;
+        document.getElementById('plant-exposure').value = plant.exposition;
+        document.getElementById('plant-watering').value = plant.watering;
+        document.getElementById('plant-qty').value = plant.quantity;
+        document.getElementById('plant-price').value = plant.price;
+        document.getElementById('plant-image').value = plant.image;
+    }
+
+    closeModal();
 }

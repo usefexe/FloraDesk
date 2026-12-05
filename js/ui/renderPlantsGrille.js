@@ -10,9 +10,10 @@ import { sortPlants } from "../utils/plantsSort.js";
 const plantgrid= document.getElementById('plant-grid')
 const plantCount = document.getElementById('plant-counts')
 
-export function renderPlantsGrille(){
+export function renderPlantsGrille(plant){
        
-      const pl= JSON.parse(localStorage.getItem('plants')) 
+      const pl= JSON.parse(localStorage.getItem('plants')) ||    plant 
+       localStorage.setItem('plants',JSON.stringify(pl))     
      const  plants=pl.filter((el)=>{
         const qte= el.quantity>0
         const search = el.name.toLowerCase().includes(searchFilter.searchValue)||el.scientificName.toLowerCase().includes(searchFilter.searchValue)
@@ -22,11 +23,12 @@ export function renderPlantsGrille(){
 sortPlants(plants,searchFilter.filterBySort)
        updatePagination(plants) 
        plantgrid.innerHTML=''
-        plants.slice(pagination.curentPage-1,pagination.curentPage+5).forEach(ele=> {
+        const start = (pagination.curentPage - 1) * 6
+      plants.slice(start, start + 6).forEach(ele => {
          const card = renderplntCard(ele)
          plantgrid.appendChild(card)
         });
         plantCount.textContent=plants.length
-
+      
 
 }
