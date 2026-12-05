@@ -26,3 +26,9 @@ export function valueStock(plants){
  },0)
  
 }
+
+export function crtitiquePlants(plants){
+    return  plants.filter((el)=>{
+      return el.quantity<=5
+    }).length
+}

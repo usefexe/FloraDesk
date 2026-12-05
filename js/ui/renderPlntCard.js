@@ -23,6 +23,11 @@ const cateIcon= getCategoryIcon(plant.category)
 const wateringIcon= getWateringIcon(plant.watering)
 article.innerHTML=` <div class="relative aspect-[4/3] overflow-hidden bg-[#f0eee8]">
                 <img src="${plant.image}" alt="${plant.name} image" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                  ${plant.quantity <= 5 ? `
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#ba1a1a] px-2.5 py-1 text-xs font-semibold text-white shadow-md">
+                    <span class="material-symbols-outlined text-[16px]">warning</span>
+                    Stock critique
+                </span>` : ''}
             </div>
             <div class="flex flex-1 flex-col p-4 xl:p-5">
                 <h3 class="font-['Source_Serif_4'] text-[24px] leading-tight font-semibold text-[#193325]">${plant.name}</h3>
