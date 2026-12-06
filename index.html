@@ -7,36 +7,37 @@
 
     <title>FloraDesk | Inventaire</title>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>   
 <script src="./js/index.js" type="module" defer></script>
-    <!-- Google Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap"
           rel="stylesheet">
-
-    <!-- Material Icons -->
+<link rel="stylesheet" href="./index.css">
+ 
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap"
           rel="stylesheet">
 
+       
+
 </head>
 
-<body class="bg-[#fbf9f3] text-[#1b1c18] font-['Inter'] antialiased">
+<body class="bg-[#fbf9f3] text-[#1b1c18] font-['Inter'] antialiased scroll-smooth ">
 
-    <!-- HEADER -->
-    <header class="fixed top-0 inset-x-0 z-50
+    <!-- header -->
+    <header class=" fixed top-0 inset-x-0 z-50
                    bg-[#fbf9f3]/95 backdrop-blur-md
                    border-b border-[#e4e2dd]">
 
         <div class="max-w-[1200px] h-20 mx-auto px-6
                     flex items-center justify-between gap-6">
 
-            <!-- LOGO -->
-            <a href="./index.html" class="shrink-0">
+            
+            <a href="#main" class="shrink-0">
 
                 <img src="./imgs/logo.png"
                      alt="FloraDesk"
@@ -44,52 +45,42 @@
 
             </a>
 
-            <!-- NAVIGATION -->
-            <nav class="hidden lg:flex items-center gap-8 h-full">
 
-                <a href="./index.html"
+            <nav class=" hidden lg:flex items-center gap-8 h-full">
+
+                <a href="#statistique"
                    aria-current="page"
                    class="inline-flex items-center h-full
                           text-sm font-semibold text-[#193325]
                           border-b-2 border-[#193325]
                           transition-colors">
 
+                    Statistiques
+
+                </a>
+
+                <a href="#meteo"
+                   class="inline-flex items-center h-full
+                          text-sm font-medium text-[#424843]
+                          hover:text-[#193325]
+                          border-b-2 border-transparent
+                          transition-colors">
+
+                      Météo
+
+                </a>
+
+                <a href="#inventaire"
+                   class="inline-flex items-center h-full
+                          text-sm font-medium text-[#424843]
+                          hover:text-[#193325]
+                          border-b-2 border-transparent
+                          transition-colors">
+
                     Inventaire
 
                 </a>
 
-                <a href="#"
-                   class="inline-flex items-center h-full
-                          text-sm font-medium text-[#424843]
-                          hover:text-[#193325]
-                          border-b-2 border-transparent
-                          transition-colors">
-
-                    Commandes
-
-                </a>
-
-                <a href="#"
-                   class="inline-flex items-center h-full
-                          text-sm font-medium text-[#424843]
-                          hover:text-[#193325]
-                          border-b-2 border-transparent
-                          transition-colors">
-
-                    Pépinière & Climat
-
-                </a>
-
-                <a href="#"
-                   class="inline-flex items-center h-full
-                          text-sm font-medium text-[#424843]
-                          hover:text-[#193325]
-                          border-b-2 border-transparent
-                          transition-colors">
-
-                    Paramètres
-
-                </a>
 
             </nav>
 
@@ -97,8 +88,8 @@
 
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="min-h-screen pt-20">
+    <!-- main content -->
+    <main class="min-h-screen pt-20" id="main">
 
         <div class="max-w-[1200px] mx-auto
                     px-4 md:px-6 py-8
@@ -140,7 +131,7 @@
 
                 </div>
 
-                <!-- ADD BUTTON -->
+               
                 <div class="flex items-center gap-2">
 
                     <button type="button" id="add-Plants"
@@ -164,32 +155,30 @@
 
 
 
-                        <button type="button" id="redner"
+                        <button type="button" id="export-csv-btn"
                             class="inline-flex items-center gap-2
                                    bg-[#104227] hover:bg-[#0a5d31]
                                    text-white text-[13px]
                                    leading-4 font-medium
-                                   px-4 py-2.5 rounded-[8px]
+                                   px-6 py-3 rounded-[8px]
                                    cursor-pointer transition-colors
                                    focus:outline-none focus:ring-2
                                    focus:ring-[#193325]
                                    focus:ring-offset-2">
 
-                        <span class="material-symbols-outlined text-[18px]">
-                            add
-                        </span>
+                       <i class="fa-solid fa-download text-[20px]"></i>
 
-                        <span>rndeder </span>
+                        <span>export csv </span>
 
                     </button>
                 </div>
 
             </section>
 
-            <!-- 2. KPI CARDS -->
-            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- KPI  -->
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="statistique">
 
-    <!-- KPI 1 : Références -->
+    <!-- KPI 1 :  -->
     <article class="relative overflow-hidden
                     bg-[#fdfcf8] p-6 rounded-2xl
                     border border-[#deded3]
@@ -197,7 +186,7 @@
                     flex flex-col justify-between
                     transition-all duration-300 hover:shadow-md">
 
-        <!-- Decoration -->
+        
         <div class="absolute -right-16 -bottom-20
                     w-64 h-64 rounded-full
                     bg-[#e8ecdc]/40 pointer-events-none">
@@ -205,7 +194,7 @@
 
         <div class="relative z-10">
 
-            <!-- Header -->
+            
             <div class="flex items-center gap-3">
 
                 <div class="size-11 rounded-xl
@@ -223,7 +212,7 @@
 
             </div>
 
-            <!-- Value -->
+           
             <div class="mt-4 flex flex-col">
 
                 <span class="font-['Source_Serif_4']
@@ -240,7 +229,7 @@
 
         </div>
 
-        <!-- Footer -->
+       
         <div class="relative z-10 mt-6 pt-4
                     border-t border-[#deded3]">
 
@@ -251,7 +240,7 @@
                 <span class="size-2 rounded-full bg-[#ba1a1a]"></span>
 
                 <span class="text-xs font-semibold">
-                    3 en stock critique
+                    <span id="critique-stock">--</span> en stock critique
                 </span>
 
             </div>
@@ -261,7 +250,7 @@
     </article>
 
 
-    <!-- KPI 2 : Quantité totale -->
+    <!-- KPI 2 -->
     <article class="relative overflow-hidden
                     bg-[#fdfcf8] p-6 rounded-2xl
                     border border-[#deded3]
@@ -269,7 +258,7 @@
                     flex flex-col justify-between
                     transition-all duration-300 hover:shadow-md">
 
-        <!-- Decoration -->
+       
         <div class="absolute -right-16 -bottom-20
                     w-64 h-64 rounded-full
                     bg-[#e8ecdc]/40 pointer-events-none">
@@ -277,7 +266,7 @@
 
         <div class="relative z-10">
 
-            <!-- Header -->
+           
             <div class="flex items-center gap-3">
 
                 <div class="size-11 rounded-xl
@@ -295,7 +284,7 @@
 
             </div>
 
-            <!-- Value -->
+           
             <div class="mt-4 flex flex-col">
 
                 <span class="font-['Source_Serif_4']
@@ -312,7 +301,6 @@
 
         </div>
 
-        <!-- Footer -->
         <div class="relative z-10 mt-6 pt-4
                     border-t border-[#deded3]
                     flex items-center gap-2 min-h-[49px]">
@@ -329,7 +317,7 @@
     </article>
 
 
-    <!-- KPI 3 : Valeur du stock -->
+    <!-- KPI 3  -->
     <article class="relative overflow-hidden
                     bg-[#fdfcf8] p-6 rounded-2xl
                     border border-[#deded3]
@@ -337,7 +325,7 @@
                     flex flex-col justify-between
                     transition-all duration-300 hover:shadow-md">
 
-        <!-- Decoration -->
+       
         <div class="absolute -right-16 -bottom-20
                     w-64 h-64 rounded-full
                     bg-[#e8ecdc]/40 pointer-events-none">
@@ -345,7 +333,7 @@
 
         <div class="relative z-10">
 
-            <!-- Header -->
+           
             <div class="flex items-center gap-3">
 
                 <div class="size-11 rounded-xl
@@ -363,7 +351,7 @@
 
             </div>
 
-            <!-- Value -->
+            
             <div class="mt-4 flex flex-col">
 
                 <span class="font-['Source_Serif_4']
@@ -381,7 +369,7 @@
 
         </div>
 
-        <!-- Footer -->
+        
         <div class="relative z-10 mt-6 pt-4
                     border-t border-[#deded3]
                     flex items-center gap-2 min-h-[49px]">
@@ -404,9 +392,9 @@
                 bg-[#fdfcf8] p-5 md:p-6
                 rounded-2xl border border-[#deded3]
                 shadow-[0_4px_20px_rgba(27,49,30,0.06)]
-                flex flex-col gap-6">
+                flex flex-col gap-6" id="meteo">
 
-    <!-- Header -->
+    
     <div class="flex flex-col xl:flex-row
                 xl:items-center justify-between
                 pb-5 border-b border-[#deded3] gap-4">
@@ -451,17 +439,17 @@
 
             </span>
 
-            Sonde microclimatique #S04 · Station Marrakech-Palmeraie
+            Sonde microclimatique #S04 · 
 
         </div>
 
     </div>
 
 
-    <!-- Barre de filtrage météo -->
+    <!-- Barre de filtrage -->
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
 
-        <!-- Select commune -->
+        
         <div class="md:col-span-4 relative">
 
             <label for="meteo-city" class="sr-only">
@@ -503,7 +491,7 @@
         </div>
 
 
-        <!-- Recherche commune -->
+        <!-- Recherche ville -->
         <div class="md:col-span-5 relative">
 
             <i class="fa-solid fa-magnifying-glass
@@ -528,7 +516,7 @@
         </div>
 
 
-        <!-- Bouton météo -->
+        <!-- Bouton search meteo  -->
         <div class="md:col-span-3">
 
             <button id="meteo-btn"
@@ -553,8 +541,8 @@
     </div>
 
 
-    <!-- Données météo -->
-<!-- Empty state: aucune ville sélectionnée -->
+    <!-- Donnees meteo -->
+<!-- Empty state: aucune ville -->
  <div id="meteo-cantinaier">
 <div id="meteo-empty-state"
     class="rounded-2xl border border-dashed border-[#b8c7aa]
@@ -580,9 +568,9 @@
 </div>
 </section>
 
-<!-- Inventaire des plantes -->
-<section class="flex flex-col gap-6 font-['Inter']">
-    <!-- Barre de recherche et filtres -->
+<!--  plantes -->
+<section class="flex flex-col gap-6 font-['Inter']" id="inventaire">
+   
     <div class="bg-[#fffdf9] border border-[#e4e2dd] rounded-2xl p-4 shadow-[0_4px_18px_rgba(54,48,30,0.07)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div class="flex flex-col sm:flex-row gap-3 flex-1 min-w-0">
             <div class="relative flex-1 min-w-0">
@@ -618,9 +606,9 @@
         </span>
     </div>
 
-    <!-- Grille des 4 plantes -->
+    <!-- 4 plantes -->
     <section id="plant-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Basilic -->
+      
        
     </section>
 </section>

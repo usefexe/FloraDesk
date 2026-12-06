@@ -30,5 +30,5 @@ sortPlants(plants,searchFilter.filterBySort)
         });
         plantCount.textContent=plants.length
       
-
+   
 }

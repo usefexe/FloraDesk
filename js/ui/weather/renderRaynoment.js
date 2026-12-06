@@ -9,7 +9,7 @@
            "rounded-2xl",
            "p-4",
            'md:col-span-2',
-             'sm:col-span-4',
+            'col-span-4',
            "min-h-[200px]",
            "bg-gradient-to-br",
            "from-[#fffcf1]",
