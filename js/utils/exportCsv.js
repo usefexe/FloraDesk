@@ -5,7 +5,9 @@ export function exportCsv(){
         return `${plant.id},${plant.name},${plant.scientificName},${plant.category},${plant.exposition},${plant.quantity},${plant.price}`
     })
     const csvContent = headers + "\n" + rows.join("\n")
+    // rensforme a une object qui represnte text file au browser
     const blob = new Blob([csvContent], {type: "text/plain"})
+    // creer lien temporaire pour acceder au blob file
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
@@ -14,9 +16,3 @@ export function exportCsv(){
     
 }
 
-export function initExport(plants){
-    const export_btn = document.getElementById('export-csv-btn')
-    export_btn.addEventListener('click', () => {
-        exportCsv(plants)
-    })
-}
