@@ -5,6 +5,7 @@ import { renderplntCard } from "./renderPlntCard.js";
 import { pagination } from "../state/pagination.js";
 import { searchFilter } from "../state/search-filter.js";
 import { sortPlants } from "../utils/plantsSort.js";
+import { renderEmpthyState } from "./renderEmpthyState.js";
 
 
 const plantgrid= document.getElementById('plant-grid')
@@ -24,10 +25,14 @@ sortPlants(plants,searchFilter.filterBySort)
        updatePagination(plants) 
        plantgrid.innerHTML=''
         const start = (pagination.curentPage - 1) * 6
+        if(plants.length>0){
       plants.slice(start, start + 6).forEach(ele => {
          const card = renderplntCard(ele)
          plantgrid.appendChild(card)
-        });
+        });}else{
+          const empthy=renderEmpthyState()
+          plantgrid.innerHTML=empthy
+        }
         plantCount.textContent=plants.length
       
    

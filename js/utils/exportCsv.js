@@ -5,7 +5,7 @@ export function exportCsv(){
         return `${plant.id},${plant.name},${plant.scientificName},${plant.category},${plant.exposition},${plant.quantity},${plant.price}`
     })
     const csvContent = headers + "\n" + rows.join("\n")
-    // rensforme a une object qui represnte text file au browser
+    // transforme a une fichier en memoire 
     const blob = new Blob([csvContent], {type: "text/plain"})
     // creer lien temporaire pour acceder au blob file
     const url = URL.createObjectURL(blob)
