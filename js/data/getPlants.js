@@ -1,8 +1,8 @@
 export async function getPlants(id = '') {
 
-    const plants = localStorage.getItem('plants')
+    const plants = JSON.parse(localStorage.getItem('plants'))||[]
 
-    if (plants === null || plants === 'undefined') {
+    if (plants.length===0) {
 
         try {
             const data = await axios.get(
@@ -18,7 +18,7 @@ export async function getPlants(id = '') {
 
     } else {
     
-        return JSON.parse(plants)
+        return plants
 
     }
 }

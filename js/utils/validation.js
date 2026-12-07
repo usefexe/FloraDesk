@@ -1,5 +1,5 @@
 export function valideName(name){
-return name.length>3
+return /^[\p{L}][\p{L} '-]{3,59}$/u.test(name.trim());
 }
 
 export function valideSelect(category){
@@ -7,5 +7,5 @@ export function valideSelect(category){
 }
 
 export function ValideNumber(number){
- return  number>0
+ return   /^[\p{L} '-]{3,}$/u.test(number)
 } 
