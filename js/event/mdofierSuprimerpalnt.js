@@ -24,7 +24,7 @@ export function suprimerModierPlant() {
         renderModal(plant)
         saveForm(document.getElementById('add-plant-form')) 
         } 
-        else return
+        
     })
 
     

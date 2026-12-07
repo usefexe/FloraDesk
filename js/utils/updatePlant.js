@@ -7,6 +7,6 @@ export function updateplant(id, plant) {
   );
 
   localStorage.setItem('plants', JSON.stringify(updatedPlants));
-  console.log('update')
+ 
  
 }

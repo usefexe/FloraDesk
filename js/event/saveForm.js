@@ -1,4 +1,5 @@
 
+import { renderPlantsGrille } from "../ui/renderPlantsGrille.js"
 import { ShowMsg } from "../ui/ShowMessage.js"
 import { validateForm } from "../ui/validateForm.js"
 import { createPlant } from "../utils/createplant.js"
@@ -16,7 +17,7 @@ export  function saveForm(form){
   const valide = validateForm()
   if(valide){
   
-  console.log(idedite)
+
    if(idedite===''){
     const plant = createPlant()
     savePlants(plant)
@@ -27,6 +28,7 @@ export  function saveForm(form){
  
   form.parentElement.parentElement.remove()
   ShowMsg(`plante ${submitbtn.textContent}`, 'le plant mantenant est disponible dans le catalogue')
+  renderPlantsGrille()
   }
  })
 }

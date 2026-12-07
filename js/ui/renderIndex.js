@@ -9,7 +9,7 @@ import { firstRenderWeather } from "./firstRenderWeather.js";
 import { renderPlantsGrille } from "./renderPlantsGrille.js";
 import { renderStatisque } from "./renderStatistique.js";
 import { suprimerModierPlant } from "../event/mdofierSuprimerpalnt.js";
-import { initExport } from "../utils/exportCsv.js";
+import { exportCsvEvent } from "../data/exportCsvevent.js";
 
 export async function renderIndex(){
     const plants= await getPlants()
@@ -24,6 +24,6 @@ export async function renderIndex(){
     firstRenderWeather()
     selectVille()
     suprimerModierPlant()
-    initExport()
-   
+    exportCsvEvent()
+    
 }

@@ -22,7 +22,7 @@ export function showAddSuccess(addsuscsses) {
 
     setTimeout(() => {
       addsuscsses.remove()
-      addsuscsses.classList.remove("flex");
+     
     }, 500);
   }, 3000);
 }
